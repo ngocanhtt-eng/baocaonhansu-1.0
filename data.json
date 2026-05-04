@@ -1,0 +1,2087 @@
+{
+  "module1_overview": {
+    "total": 351,
+    "active": 101,
+    "official": 63,
+    "probation": 38,
+    "left": 250
+  },
+  "module1_by_bo_phan": [
+    {
+      "name": "CTCP Sách Tinh Hoa",
+      "count": 25
+    },
+    {
+      "name": "Giáo dục 3 gốc",
+      "count": 25
+    },
+    {
+      "name": "Rừng 3 gốc",
+      "count": 15
+    },
+    {
+      "name": "Vận hành",
+      "count": 15
+    },
+    {
+      "name": "R&D",
+      "count": 9
+    },
+    {
+      "name": "BKEShop",
+      "count": 8
+    },
+    {
+      "name": "CTCP DNXH Sống Tử Tế",
+      "count": 4
+    }
+  ],
+  "module1_by_phong_ban": [
+    {
+      "name": "Phòng Marketing",
+      "count": 22
+    },
+    {
+      "name": "Phòng Tư Vấn 3 Gốc",
+      "count": 15
+    },
+    {
+      "name": "Nhóm Vòng tròn số 1",
+      "count": 11
+    },
+    {
+      "name": "Phòng Kinh doanh",
+      "count": 8
+    },
+    {
+      "name": "BKEShop - Kinh doanh vận hành",
+      "count": 7
+    },
+    {
+      "name": "Phòng Kế toán",
+      "count": 6
+    },
+    {
+      "name": "Phòng Hành chính - Nhân sự",
+      "count": 5
+    },
+    {
+      "name": "Hội Khai Minh",
+      "count": 5
+    },
+    {
+      "name": "BKEShop - Viết sách",
+      "count": 5
+    },
+    {
+      "name": "Phòng Trợ lý",
+      "count": 4
+    },
+    {
+      "name": "Nhóm Vòng tròn số 3",
+      "count": 3
+    },
+    {
+      "name": "(Không xác định)",
+      "count": 2
+    },
+    {
+      "name": "Nhóm Vòng tròn số 2",
+      "count": 2
+    },
+    {
+      "name": "Phòng Kinh Doanh",
+      "count": 2
+    },
+    {
+      "name": "Phòng Công nghệ",
+      "count": 2
+    },
+    {
+      "name": "Ban Tài chính",
+      "count": 1
+    },
+    {
+      "name": "CTCP DNXH Sống Tử Tế",
+      "count": 1
+    }
+  ],
+  "module1_by_cap_bac": [
+    {
+      "name": "Nhân viên",
+      "count": 71
+    },
+    {
+      "name": "CTV",
+      "count": 13
+    },
+    {
+      "name": "Trưởng phòng",
+      "count": 9
+    },
+    {
+      "name": "Trưởng nhóm",
+      "count": 5
+    },
+    {
+      "name": "Chuyên gia",
+      "count": 2
+    },
+    {
+      "name": "Phó phòng",
+      "count": 1
+    }
+  ],
+  "module1_by_gioi_tinh": [
+    {
+      "name": "Nữ",
+      "count": 65
+    },
+    {
+      "name": "Nam",
+      "count": 35
+    },
+    {
+      "name": "(Không rõ)",
+      "count": 1
+    }
+  ],
+  "module1_by_hinh_thuc": [
+    {
+      "name": "Online",
+      "count": 52
+    },
+    {
+      "name": "Offline",
+      "count": 46
+    },
+    {
+      "name": "50-50",
+      "count": 2
+    },
+    {
+      "name": "(Không rõ)",
+      "count": 1
+    }
+  ],
+  "module1_by_hdld": [
+    {
+      "name": "Không xác định thời hạn",
+      "count": 35
+    },
+    {
+      "name": "Chưa rõ",
+      "count": 34
+    },
+    {
+      "name": "Xác định thời hạn",
+      "count": 11
+    },
+    {
+      "name": "Dịch vụ",
+      "count": 10
+    },
+    {
+      "name": "Chính thức (chưa phân loại)",
+      "count": 5
+    },
+    {
+      "name": "Thử việc",
+      "count": 4
+    },
+    {
+      "name": "Cộng tác viên",
+      "count": 1
+    },
+    {
+      "name": "Chưa ký HĐ",
+      "count": 1
+    }
+  ],
+  "module1_by_tenure": [
+    {
+      "name": "< 1 năm",
+      "count": 37
+    },
+    {
+      "name": "1–2 năm",
+      "count": 21
+    },
+    {
+      "name": "2–3 năm",
+      "count": 8
+    },
+    {
+      "name": "3–5 năm",
+      "count": 23
+    },
+    {
+      "name": "5+ năm",
+      "count": 12
+    }
+  ],
+  "module1_by_age": [
+    {
+      "name": "< 25",
+      "count": 20
+    },
+    {
+      "name": "25–29",
+      "count": 15
+    },
+    {
+      "name": "30–34",
+      "count": 30
+    },
+    {
+      "name": "35–39",
+      "count": 22
+    },
+    {
+      "name": "40–49",
+      "count": 11
+    },
+    {
+      "name": "50+",
+      "count": 2
+    },
+    {
+      "name": "(Không rõ)",
+      "count": 1
+    }
+  ],
+  "module2_monthly": [
+    {
+      "month": "2024-11",
+      "vao": 5,
+      "nghi": 2,
+      "net": 3
+    },
+    {
+      "month": "2024-12",
+      "vao": 4,
+      "nghi": 4,
+      "net": 0
+    },
+    {
+      "month": "2025-01",
+      "vao": 5,
+      "nghi": 4,
+      "net": 1
+    },
+    {
+      "month": "2025-02",
+      "vao": 1,
+      "nghi": 7,
+      "net": -6
+    },
+    {
+      "month": "2025-03",
+      "vao": 12,
+      "nghi": 3,
+      "net": 9
+    },
+    {
+      "month": "2025-04",
+      "vao": 20,
+      "nghi": 1,
+      "net": 19
+    },
+    {
+      "month": "2025-05",
+      "vao": 4,
+      "nghi": 6,
+      "net": -2
+    },
+    {
+      "month": "2025-06",
+      "vao": 2,
+      "nghi": 7,
+      "net": -5
+    },
+    {
+      "month": "2025-07",
+      "vao": 14,
+      "nghi": 11,
+      "net": 3
+    },
+    {
+      "month": "2025-08",
+      "vao": 6,
+      "nghi": 18,
+      "net": -12
+    },
+    {
+      "month": "2025-09",
+      "vao": 10,
+      "nghi": 5,
+      "net": 5
+    },
+    {
+      "month": "2025-10",
+      "vao": 0,
+      "nghi": 0,
+      "net": 0
+    },
+    {
+      "month": "2025-11",
+      "vao": 1,
+      "nghi": 5,
+      "net": -4
+    },
+    {
+      "month": "2025-12",
+      "vao": 0,
+      "nghi": 2,
+      "net": -2
+    },
+    {
+      "month": "2026-01",
+      "vao": 2,
+      "nghi": 0,
+      "net": 2
+    },
+    {
+      "month": "2026-02",
+      "vao": 1,
+      "nghi": 0,
+      "net": 1
+    },
+    {
+      "month": "2026-03",
+      "vao": 4,
+      "nghi": 6,
+      "net": -2
+    },
+    {
+      "month": "2026-04",
+      "vao": 2,
+      "nghi": 0,
+      "net": 2
+    },
+    {
+      "month": "2026-05",
+      "vao": 0,
+      "nghi": 0,
+      "net": 0
+    }
+  ],
+  "module2_turnover_by_dept": [
+    {
+      "bo_phan": "Vận hành",
+      "so_nghi": 24,
+      "hien_co": 15,
+      "turnover_pct": 61.5
+    },
+    {
+      "bo_phan": "Giáo dục 3 gốc",
+      "so_nghi": 15,
+      "hien_co": 25,
+      "turnover_pct": 37.5
+    },
+    {
+      "bo_phan": "Rừng 3 gốc",
+      "so_nghi": 14,
+      "hien_co": 15,
+      "turnover_pct": 48.3
+    },
+    {
+      "bo_phan": "CTCP DNXH Sống Tử Tế",
+      "so_nghi": 7,
+      "hien_co": 4,
+      "turnover_pct": 63.6
+    },
+    {
+      "bo_phan": "R&D",
+      "so_nghi": 6,
+      "hien_co": 9,
+      "turnover_pct": 40.0
+    },
+    {
+      "bo_phan": "BKEShop",
+      "so_nghi": 2,
+      "hien_co": 8,
+      "turnover_pct": 20.0
+    },
+    {
+      "bo_phan": "CTCP Sách Tinh Hoa",
+      "so_nghi": 1,
+      "hien_co": 25,
+      "turnover_pct": 3.8
+    }
+  ],
+  "module2_legacy_left_no_dept": 181,
+  "module2_reasons": [
+    {
+      "reason": "Cắt BHXH TTVN",
+      "count": 16
+    },
+    {
+      "reason": "Nhân sự xin nghỉ",
+      "count": 13
+    },
+    {
+      "reason": "Theo nguyện vọng cá nhân",
+      "count": 10
+    },
+    {
+      "reason": "Chuyển sang đơn vị khác",
+      "count": 7
+    },
+    {
+      "reason": "Khác (chi tiết trong note)",
+      "count": 6
+    },
+    {
+      "reason": "DC3G sang TTVN",
+      "count": 2
+    },
+    {
+      "reason": "Dừng nhận lương / tự đóng BH",
+      "count": 2
+    },
+    {
+      "reason": "Xin về quê mẹ ốm - Tiếp tục phụng sự nếu cần",
+      "count": 1
+    }
+  ],
+  "module2_no_reason": 173,
+  "module2_hd_active_by_type": [
+    {
+      "name": "5. Không thời hạn",
+      "count": 39
+    },
+    {
+      "name": "1. Dịch vụ",
+      "count": 35
+    },
+    {
+      "name": "3. Có thời hạn 1 năm",
+      "count": 27
+    },
+    {
+      "name": "4. Có thời hạn 3 năm",
+      "count": 5
+    },
+    {
+      "name": "2. Thử việc",
+      "count": 2
+    }
+  ],
+  "module2_expiring_contracts": [
+    {
+      "ten": "Phạm Thị Kim Loan",
+      "phong_ban": "Phòng Marketing",
+      "loai_hd": "3. Có thời hạn 1 năm",
+      "toi_ngay": "17/05/2026",
+      "days_left": 13
+    },
+    {
+      "ten": "Phạm Hải Huyền",
+      "phong_ban": "Phòng Marketing",
+      "loai_hd": "2. Thử việc",
+      "toi_ngay": "25/05/2026",
+      "days_left": 21
+    },
+    {
+      "ten": "Âu Thị Hồng Ánh",
+      "phong_ban": "Hội Khai Minh",
+      "loai_hd": "3. Có thời hạn 1 năm",
+      "toi_ngay": "31/05/2026",
+      "days_left": 27
+    },
+    {
+      "ten": "Nguyễn Thị Ngọc",
+      "phong_ban": "Phòng Kế toán",
+      "loai_hd": "3. Có thời hạn 1 năm",
+      "toi_ngay": "31/05/2026",
+      "days_left": 27
+    },
+    {
+      "ten": "Huỳnh Thị Kim Anh",
+      "phong_ban": "CTCP DNXH Sống Tử Tế",
+      "loai_hd": "3. Có thời hạn 1 năm",
+      "toi_ngay": "10/06/2026",
+      "days_left": 37
+    },
+    {
+      "ten": "Nguyễn Thị Huyền",
+      "phong_ban": "CTCP DNXH Sống Tử Tế",
+      "loai_hd": "3. Có thời hạn 1 năm",
+      "toi_ngay": "10/06/2026",
+      "days_left": 37
+    },
+    {
+      "ten": "Lương Thị Ánh Tuyết",
+      "phong_ban": "CTCP DNXH Sống Tử Tế",
+      "loai_hd": "3. Có thời hạn 1 năm",
+      "toi_ngay": "10/06/2026",
+      "days_left": 37
+    },
+    {
+      "ten": "Trần Văn Tiến",
+      "phong_ban": "Phòng Tư Vấn 3 Gốc",
+      "loai_hd": "3. Có thời hạn 1 năm",
+      "toi_ngay": "30/06/2026",
+      "days_left": 57
+    },
+    {
+      "ten": "Bùi Thị Thu Thảo",
+      "phong_ban": "Phòng Marketing",
+      "loai_hd": "3. Có thời hạn 1 năm",
+      "toi_ngay": "30/06/2026",
+      "days_left": 57
+    },
+    {
+      "ten": "Trần Thị Thu Sương",
+      "phong_ban": "CTCP DNXH Sống Tử Tế",
+      "loai_hd": "3. Có thời hạn 1 năm",
+      "toi_ngay": "30/06/2026",
+      "days_left": 57
+    },
+    {
+      "ten": "Lê Văn Nga",
+      "phong_ban": "Phòng Marketing",
+      "loai_hd": "3. Có thời hạn 1 năm",
+      "toi_ngay": "04/07/2026",
+      "days_left": 61
+    },
+    {
+      "ten": "Nguyễn Văn Thông",
+      "phong_ban": "Phòng Hành chính",
+      "loai_hd": "3. Có thời hạn 1 năm",
+      "toi_ngay": "23/07/2026",
+      "days_left": 80
+    },
+    {
+      "ten": "Nguyễn Thị Thùy Linh",
+      "phong_ban": "Phòng Kế toán",
+      "loai_hd": "3. Có thời hạn 1 năm",
+      "toi_ngay": "31/07/2026",
+      "days_left": 88
+    },
+    {
+      "ten": "Trần Thị Ngọc Anh",
+      "phong_ban": "Phòng Hành chính - Nhân sự",
+      "loai_hd": "3. Có thời hạn 1 năm",
+      "toi_ngay": "31/08/2026",
+      "days_left": 119
+    },
+    {
+      "ten": "Nguyễn Thị Lan Hương",
+      "phong_ban": "Ban Điều Hành",
+      "loai_hd": "3. Có thời hạn 1 năm",
+      "toi_ngay": "07/09/2026",
+      "days_left": 126
+    },
+    {
+      "ten": "Nguyễn Hoàng Sơn",
+      "phong_ban": "Phòng Kinh Doanh",
+      "loai_hd": "3. Có thời hạn 1 năm",
+      "toi_ngay": "30/09/2026",
+      "days_left": 149
+    },
+    {
+      "ten": "Hồ Kháng Trực",
+      "phong_ban": "Hội Khai Minh",
+      "loai_hd": "3. Có thời hạn 1 năm",
+      "toi_ngay": "31/10/2026",
+      "days_left": 180
+    }
+  ],
+  "module2_expiring_count": 17,
+  "module2_expired_active_count": 7,
+  "module3_monthly": [
+    {
+      "month": "2025-01",
+      "tong": 1140683590.0,
+      "hc": 109,
+      "avg": 10464987.064220183
+    },
+    {
+      "month": "2025-02",
+      "tong": 1145889590.0,
+      "hc": 113,
+      "avg": 10140615.840707965
+    },
+    {
+      "month": "2025-03",
+      "tong": 1194758658.154,
+      "hc": 119,
+      "avg": 10039988.723983193
+    },
+    {
+      "month": "2025-04",
+      "tong": 1168931603.7010002,
+      "hc": 114,
+      "avg": 10253785.997377194
+    },
+    {
+      "month": "2025-05",
+      "tong": 1156937829.617,
+      "hc": 114,
+      "avg": 10148577.452780703
+    },
+    {
+      "month": "2025-06",
+      "tong": 1119854442.0770001,
+      "hc": 107,
+      "avg": 10465929.365205608
+    },
+    {
+      "month": "2025-07",
+      "tong": 882129608.6344,
+      "hc": 84,
+      "avg": 10501542.959933333
+    },
+    {
+      "month": "2025-08",
+      "tong": 917008629.461,
+      "hc": 82,
+      "avg": 11183032.06659756
+    },
+    {
+      "month": "2025-09",
+      "tong": 978811122.006,
+      "hc": 86,
+      "avg": 11381524.674488373
+    },
+    {
+      "month": "2025-10",
+      "tong": 856021908.1489999,
+      "hc": 82,
+      "avg": 10439291.562792681
+    },
+    {
+      "month": "2025-11",
+      "tong": 853824426.6700001,
+      "hc": 80,
+      "avg": 10672805.333375001
+    },
+    {
+      "month": "2025-12",
+      "tong": 746419316.0,
+      "hc": 72,
+      "avg": 10366934.944444444
+    },
+    {
+      "month": "2026-01",
+      "tong": 965410684.3333,
+      "hc": 81,
+      "avg": 11918650.423867902
+    },
+    {
+      "month": "2026-02",
+      "tong": 913436410.003,
+      "hc": 84,
+      "avg": 10874242.97622619
+    },
+    {
+      "month": "2026-03",
+      "tong": 1011281627.876,
+      "hc": 85,
+      "avg": 11897430.916188236
+    }
+  ],
+  "module3_by_dept_latest": [
+    {
+      "phong_ban": "Phòng Tư Vấn 3 Gốc",
+      "tong": 237351706.942,
+      "hc": 14,
+      "avg": 16953693.0
+    },
+    {
+      "phong_ban": "Nhóm Vòng tròn số 1",
+      "tong": 130000000.0,
+      "hc": 11,
+      "avg": 11818182.0
+    },
+    {
+      "phong_ban": "Phòng Marketing",
+      "tong": 88091442.308,
+      "hc": 11,
+      "avg": 8008313.0
+    },
+    {
+      "phong_ban": "Phòng Trợ lý",
+      "tong": 79076923.08,
+      "hc": 8,
+      "avg": 9884615.0
+    },
+    {
+      "phong_ban": "Nhóm Vòng tròn số 3",
+      "tong": 73336769.23,
+      "hc": 3,
+      "avg": 24445590.0
+    },
+    {
+      "phong_ban": "Phòng Kế toán",
+      "tong": 72000000.0,
+      "hc": 5,
+      "avg": 14400000.0
+    },
+    {
+      "phong_ban": "Hội Khai Minh",
+      "tong": 66277778.0,
+      "hc": 5,
+      "avg": 13255556.0
+    },
+    {
+      "phong_ban": "Phòng Hành chính - Nhân sự",
+      "tong": 63615384.62,
+      "hc": 6,
+      "avg": 10602564.0
+    },
+    {
+      "phong_ban": "Phòng Công nghệ",
+      "tong": 62333334.0,
+      "hc": 3,
+      "avg": 20777778.0
+    },
+    {
+      "phong_ban": "BKEShop - Viết sách",
+      "tong": 59038461.541999996,
+      "hc": 5,
+      "avg": 11807692.0
+    },
+    {
+      "phong_ban": "Nhóm Vòng tròn số 2",
+      "tong": 30000000.0,
+      "hc": 3,
+      "avg": 10000000.0
+    },
+    {
+      "phong_ban": "BKEShop - Kinh doanh vận hành",
+      "tong": 29232991.231,
+      "hc": 6,
+      "avg": 4872165.0
+    },
+    {
+      "phong_ban": "Game 3 Gốc",
+      "tong": 10000000.0,
+      "hc": 1,
+      "avg": 10000000.0
+    },
+    {
+      "phong_ban": "Phòng Hành chính",
+      "tong": 4923076.923,
+      "hc": 1,
+      "avg": 4923077.0
+    },
+    {
+      "phong_ban": "Phòng Hành chính - Nhân sự (Nhân sự)",
+      "tong": 3100000.0,
+      "hc": 1,
+      "avg": 3100000.0
+    },
+    {
+      "phong_ban": "Ban Tài chính",
+      "tong": 2903760.0,
+      "hc": 2,
+      "avg": 1451880.0
+    }
+  ],
+  "module3_latest_month": "2026-03",
+  "module3_salary_dist_latest": [
+    {
+      "name": "< 5tr",
+      "count": 13
+    },
+    {
+      "name": "5–8tr",
+      "count": 14
+    },
+    {
+      "name": "8–12tr",
+      "count": 20
+    },
+    {
+      "name": "12–16tr",
+      "count": 21
+    },
+    {
+      "name": "16–20tr",
+      "count": 4
+    },
+    {
+      "name": "20–30tr",
+      "count": 10
+    },
+    {
+      "name": "30tr+",
+      "count": 3
+    }
+  ],
+  "module3_by_dept_t3_2026": [
+    {
+      "phong_ban": "Phòng Tư Vấn 3 Gốc",
+      "tong": 237351706.942,
+      "hc": 14,
+      "avg": 16953693.0
+    },
+    {
+      "phong_ban": "Nhóm Vòng tròn số 1",
+      "tong": 130000000.0,
+      "hc": 11,
+      "avg": 11818182.0
+    },
+    {
+      "phong_ban": "Phòng Marketing",
+      "tong": 88091442.308,
+      "hc": 11,
+      "avg": 8008313.0
+    },
+    {
+      "phong_ban": "Phòng Trợ lý",
+      "tong": 79076923.08,
+      "hc": 8,
+      "avg": 9884615.0
+    },
+    {
+      "phong_ban": "Nhóm Vòng tròn số 3",
+      "tong": 73336769.23,
+      "hc": 3,
+      "avg": 24445590.0
+    },
+    {
+      "phong_ban": "Phòng Kế toán",
+      "tong": 72000000.0,
+      "hc": 5,
+      "avg": 14400000.0
+    },
+    {
+      "phong_ban": "Hội Khai Minh",
+      "tong": 66277778.0,
+      "hc": 5,
+      "avg": 13255556.0
+    },
+    {
+      "phong_ban": "Phòng Hành chính - Nhân sự",
+      "tong": 63615384.62,
+      "hc": 6,
+      "avg": 10602564.0
+    },
+    {
+      "phong_ban": "Phòng Công nghệ",
+      "tong": 62333334.0,
+      "hc": 3,
+      "avg": 20777778.0
+    },
+    {
+      "phong_ban": "BKEShop - Viết sách",
+      "tong": 59038461.541999996,
+      "hc": 5,
+      "avg": 11807692.0
+    },
+    {
+      "phong_ban": "Nhóm Vòng tròn số 2",
+      "tong": 30000000.0,
+      "hc": 3,
+      "avg": 10000000.0
+    },
+    {
+      "phong_ban": "BKEShop - Kinh doanh vận hành",
+      "tong": 29232991.231,
+      "hc": 6,
+      "avg": 4872165.0
+    },
+    {
+      "phong_ban": "Game 3 Gốc",
+      "tong": 10000000.0,
+      "hc": 1,
+      "avg": 10000000.0
+    },
+    {
+      "phong_ban": "Phòng Hành chính",
+      "tong": 4923076.923,
+      "hc": 1,
+      "avg": 4923077.0
+    },
+    {
+      "phong_ban": "Phòng Hành chính - Nhân sự (Nhân sự)",
+      "tong": 3100000.0,
+      "hc": 1,
+      "avg": 3100000.0
+    },
+    {
+      "phong_ban": "Ban Tài chính",
+      "tong": 2903760.0,
+      "hc": 2,
+      "avg": 1451880.0
+    }
+  ],
+  "module3_salary_dist_t3_2026": [
+    {
+      "name": "< 5tr",
+      "count": 13
+    },
+    {
+      "name": "5–8tr",
+      "count": 14
+    },
+    {
+      "name": "8–12tr",
+      "count": 20
+    },
+    {
+      "name": "12–16tr",
+      "count": 21
+    },
+    {
+      "name": "16–20tr",
+      "count": 4
+    },
+    {
+      "name": "20–30tr",
+      "count": 10
+    },
+    {
+      "name": "30tr+",
+      "count": 3
+    }
+  ],
+  "module4_checkin_per_person": [
+    {
+      "ten": "2307487-Phạm Thị Hảo",
+      "so_ngay": 29,
+      "phong_ban": "Phòng Tư Vấn 3 Gốc",
+      "ti_le": 100.0
+    },
+    {
+      "ten": "2210169-Nguyễn Trần Phương Hiếu",
+      "so_ngay": 29,
+      "phong_ban": "Phòng Tư Vấn 3 Gốc",
+      "ti_le": 100.0
+    },
+    {
+      "ten": "2307465-Đỗ Ngọc Anh",
+      "so_ngay": 28,
+      "phong_ban": "Phòng Tư Vấn 3 Gốc",
+      "ti_le": 100.0
+    },
+    {
+      "ten": "2011031-Nguyễn Thị Hằng",
+      "so_ngay": 27,
+      "phong_ban": "Phòng Hành chính - Nhân sự",
+      "ti_le": 100.0
+    },
+    {
+      "ten": "2005356-Bùi Thị Lan",
+      "so_ngay": 27,
+      "phong_ban": "BKEShop - Kinh doanh vận hành",
+      "ti_le": 100.0
+    },
+    {
+      "ten": "2107029-Nguyễn Thị Minh Trang",
+      "so_ngay": 27,
+      "phong_ban": "Phòng Tư Vấn 3 Gốc",
+      "ti_le": 100.0
+    },
+    {
+      "ten": "2209149-Lê Thị Hạnh",
+      "so_ngay": 27,
+      "phong_ban": "Phòng Tư Vấn 3 Gốc",
+      "ti_le": 100.0
+    },
+    {
+      "ten": "2403012-Trần Văn Tiến",
+      "so_ngay": 27,
+      "phong_ban": "Phòng Tư Vấn 3 Gốc",
+      "ti_le": 100.0
+    },
+    {
+      "ten": "2306459-Nguyễn Khôi Nguyên",
+      "so_ngay": 27,
+      "phong_ban": "Nhóm Vòng tròn số 3",
+      "ti_le": 100.0
+    },
+    {
+      "ten": "2303435-Trịnh Thế Anh",
+      "so_ngay": 27,
+      "phong_ban": "Phòng Hành chính - Nhân sự",
+      "ti_le": 100.0
+    },
+    {
+      "ten": "2309505-Nguyễn Thị Tuyết Mai",
+      "so_ngay": 26,
+      "phong_ban": "Phòng Tư Vấn 3 Gốc",
+      "ti_le": 100.0
+    },
+    {
+      "ten": "2003001-Nguyễn Anh Tuấn",
+      "so_ngay": 26,
+      "phong_ban": "Phòng Marketing",
+      "ti_le": 100.0
+    },
+    {
+      "ten": "2005006-Văn Thị Thùy Linh",
+      "so_ngay": 26,
+      "phong_ban": "Phòng Marketing",
+      "ti_le": 100.0
+    },
+    {
+      "ten": "2201002-Cao Thị Phương Nghi",
+      "so_ngay": 26,
+      "phong_ban": "BKEShop - Kinh doanh vận hành",
+      "ti_le": 100.0
+    },
+    {
+      "ten": "2209144-Trần Thị Lan Huyền",
+      "so_ngay": 26,
+      "phong_ban": "Nhóm Vòng tròn số 3",
+      "ti_le": 100.0
+    },
+    {
+      "ten": "2601588-Nguyễn Thị Huyền",
+      "so_ngay": 26,
+      "phong_ban": "Phòng Tư Vấn 3 Gốc",
+      "ti_le": 100.0
+    },
+    {
+      "ten": "24111011-Đặng Tiến Thức",
+      "so_ngay": 26,
+      "phong_ban": "Nhóm Vòng tròn số 1",
+      "ti_le": 100.0
+    },
+    {
+      "ten": "2311523-Trương Như Hoàng Lê",
+      "so_ngay": 26,
+      "phong_ban": "Phòng Tư Vấn 3 Gốc",
+      "ti_le": 100.0
+    },
+    {
+      "ten": "2503334-Phạm Thị Bé",
+      "so_ngay": 26,
+      "phong_ban": "Phòng Tư Vấn 3 Gốc",
+      "ti_le": 100.0
+    },
+    {
+      "ten": "24101011-Cao Thế Duy",
+      "so_ngay": 26,
+      "phong_ban": "BKEShop - Kinh doanh vận hành",
+      "ti_le": 100.0
+    },
+    {
+      "ten": "2408102-Trần Thị Ngọc Anh",
+      "so_ngay": 25,
+      "phong_ban": "Phòng Hành chính - Nhân sự",
+      "ti_le": 100.0
+    },
+    {
+      "ten": "2006009-Nguyễn Văn Thắng",
+      "so_ngay": 25,
+      "phong_ban": "Nhóm Vòng tròn số 3",
+      "ti_le": 100.0
+    },
+    {
+      "ten": "2007012-Nguyễn Minh Thông",
+      "so_ngay": 25,
+      "phong_ban": "Nhóm Vòng tròn số 1",
+      "ti_le": 100.0
+    },
+    {
+      "ten": "24101000-Đàm Thị Mai",
+      "so_ngay": 25,
+      "phong_ban": "Nhóm Vòng tròn số 2",
+      "ti_le": 100.0
+    },
+    {
+      "ten": "2204030-Thi Sophi",
+      "so_ngay": 25,
+      "phong_ban": "Nhóm Vòng tròn số 1",
+      "ti_le": 100.0
+    },
+    {
+      "ten": "2303450-Võ Thành Đức",
+      "so_ngay": 25,
+      "phong_ban": "BKEShop - Kinh doanh vận hành",
+      "ti_le": 100.0
+    },
+    {
+      "ten": "2201001-Lê Thị Kim Hằng",
+      "so_ngay": 25,
+      "phong_ban": "Nhóm Vòng tròn số 1",
+      "ti_le": 100.0
+    },
+    {
+      "ten": "2203021-Nguyễn Thị Vân Anh",
+      "so_ngay": 25,
+      "phong_ban": "Phòng Kế toán",
+      "ti_le": 100.0
+    },
+    {
+      "ten": "2603591-Đào Thị Thuỵ",
+      "so_ngay": 25,
+      "phong_ban": "Phòng Kế toán",
+      "ti_le": 100.0
+    },
+    {
+      "ten": "2405023-Bùi Thị Thu Thảo",
+      "so_ngay": 25,
+      "phong_ban": "Phòng Marketing",
+      "ti_le": 100.0
+    },
+    {
+      "ten": "2503323-Lê Tử Thành",
+      "so_ngay": 25,
+      "phong_ban": "Nhóm Vòng tròn số 1",
+      "ti_le": 100.0
+    },
+    {
+      "ten": "2303446-Nguyễn Thị Toàn",
+      "so_ngay": 25,
+      "phong_ban": "Phòng Tư Vấn 3 Gốc",
+      "ti_le": 100.0
+    },
+    {
+      "ten": "2210145-Châu Thành Nhơn",
+      "so_ngay": 25,
+      "phong_ban": "BKEShop - Viết sách",
+      "ti_le": 100.0
+    },
+    {
+      "ten": "2603593-Phạm Hải Huyền",
+      "so_ngay": 24,
+      "phong_ban": "Phòng Marketing",
+      "ti_le": 96.0
+    },
+    {
+      "ten": "1908004-Trần Thị Thu Thảo",
+      "so_ngay": 24,
+      "phong_ban": "BKEShop - Viết sách",
+      "ti_le": 96.0
+    },
+    {
+      "ten": "2303438-Vũ Đình Sơn",
+      "so_ngay": 24,
+      "phong_ban": "Nhóm Vòng tròn số 2",
+      "ti_le": 96.0
+    },
+    {
+      "ten": "2109036-Nguyễn Thu Hiền",
+      "so_ngay": 24,
+      "phong_ban": "Phòng Tư Vấn 3 Gốc",
+      "ti_le": 96.0
+    },
+    {
+      "ten": "2010024-Lê Thị Thu",
+      "so_ngay": 24,
+      "phong_ban": "BKEShop - Kinh doanh vận hành",
+      "ti_le": 96.0
+    },
+    {
+      "ten": "2210121-Phạm Thị Thái Bình",
+      "so_ngay": 24,
+      "phong_ban": "BKEShop - Kinh doanh vận hành",
+      "ti_le": 96.0
+    },
+    {
+      "ten": "2010025-Nguyễn Thành Kiên",
+      "so_ngay": 24,
+      "phong_ban": "Phòng Marketing",
+      "ti_le": 96.0
+    },
+    {
+      "ten": "2603594-Huỳnh Thị Như Thảo",
+      "so_ngay": 24,
+      "phong_ban": "Phòng Tư Vấn 3 Gốc",
+      "ti_le": 96.0
+    },
+    {
+      "ten": "2505552-Âu Thị Hồng Ánh",
+      "so_ngay": 24,
+      "phong_ban": "Hội Khai Minh",
+      "ti_le": 96.0
+    },
+    {
+      "ten": "2504549-Nguyễn Thị Mỹ Duyên",
+      "so_ngay": 24,
+      "phong_ban": "Phòng Marketing",
+      "ti_le": 96.0
+    },
+    {
+      "ten": "2509562-Nguyễn Phúc Đạt",
+      "so_ngay": 24,
+      "phong_ban": "Nhóm Vòng tròn số 1",
+      "ti_le": 96.0
+    },
+    {
+      "ten": "2506555-Nguyễn Thị Thùy Linh",
+      "so_ngay": 24,
+      "phong_ban": "Phòng Kế toán",
+      "ti_le": 96.0
+    },
+    {
+      "ten": "2402007-Nguyễn Thị Thanh Tân",
+      "so_ngay": 24,
+      "phong_ban": "Phòng Kế toán",
+      "ti_le": 96.0
+    },
+    {
+      "ten": "2405021-Nguyễn Duy Hưng",
+      "so_ngay": 24,
+      "phong_ban": "Phòng Trợ lý",
+      "ti_le": 96.0
+    },
+    {
+      "ten": "2503333-Phạm Thị Kim Loan",
+      "so_ngay": 24,
+      "phong_ban": "Phòng Marketing",
+      "ti_le": 96.0
+    },
+    {
+      "ten": "2110039-Đặng Hoàng Thuận",
+      "so_ngay": 24,
+      "phong_ban": "Phòng Marketing",
+      "ti_le": 96.0
+    },
+    {
+      "ten": "2204028-Trần Thanh Lực",
+      "so_ngay": 24,
+      "phong_ban": "Phòng Trợ lý",
+      "ti_le": 96.0
+    },
+    {
+      "ten": "2408101-Nguyễn Thị Hồng Ánh",
+      "so_ngay": 24,
+      "phong_ban": "Phòng Kế toán",
+      "ti_le": 96.0
+    },
+    {
+      "ten": "2504547-Nguyễn Thị Ngọc",
+      "so_ngay": 24,
+      "phong_ban": "Phòng Kế toán",
+      "ti_le": 96.0
+    },
+    {
+      "ten": "2509586-Hồ Kháng Trực",
+      "so_ngay": 23,
+      "phong_ban": "Hội Khai Minh",
+      "ti_le": 92.0
+    },
+    {
+      "ten": "2209150-Trần Tấn Kiệt",
+      "so_ngay": 23,
+      "phong_ban": "BKEShop - Viết sách",
+      "ti_le": 92.0
+    },
+    {
+      "ten": "2203026-Trần Thị Hồng Vân",
+      "so_ngay": 23,
+      "phong_ban": "BKEShop - Viết sách",
+      "ti_le": 92.0
+    },
+    {
+      "ten": "2208136-Cao Văn Bình",
+      "so_ngay": 23,
+      "phong_ban": "Phòng Công nghệ",
+      "ti_le": 92.0
+    },
+    {
+      "ten": "2505553-Huỳnh Thị Tố Như",
+      "so_ngay": 23,
+      "phong_ban": "Hội Khai Minh",
+      "ti_le": 92.0
+    },
+    {
+      "ten": "2504548-Nguyễn Xuân Nguyên Khang",
+      "so_ngay": 23,
+      "phong_ban": "Phòng Marketing",
+      "ti_le": 92.0
+    },
+    {
+      "ten": "2210143-Lê Vũ Quang",
+      "so_ngay": 23,
+      "phong_ban": "BKEShop - Viết sách",
+      "ti_le": 92.0
+    },
+    {
+      "ten": "24121112-Phạm Đức Định",
+      "so_ngay": 23,
+      "phong_ban": "Phòng Trợ lý",
+      "ti_le": 92.0
+    },
+    {
+      "ten": "2203020-Lý Minh Vương",
+      "so_ngay": 23,
+      "phong_ban": "Nhóm Vòng tròn số 1",
+      "ti_le": 92.0
+    },
+    {
+      "ten": "2509565-Phạm Thị Mến",
+      "so_ngay": 23,
+      "phong_ban": "Phòng Trợ lý",
+      "ti_le": 92.0
+    },
+    {
+      "ten": "2010023-Châu Công Thành",
+      "so_ngay": 22,
+      "phong_ban": "Nhóm Vòng tròn số 1",
+      "ti_le": 88.0
+    },
+    {
+      "ten": "2603592-Giang Hằng Hải",
+      "so_ngay": 22,
+      "phong_ban": "Phòng Hành chính - Nhân sự",
+      "ti_le": 88.0
+    },
+    {
+      "ten": "2501402-Nguyễn Thị Liên",
+      "so_ngay": 21,
+      "phong_ban": "Hội Khai Minh",
+      "ti_le": 84.0
+    },
+    {
+      "ten": "2210170-Đào Thị Huyền",
+      "so_ngay": 21,
+      "phong_ban": "Phòng Hành chính - Nhân sự",
+      "ti_le": 84.0
+    },
+    {
+      "ten": "2101003-Nguyễn Thị Hồng Vân",
+      "so_ngay": 15,
+      "phong_ban": "Hội Khai Minh",
+      "ti_le": 60.0
+    },
+    {
+      "ten": "2409982-Ngô Duy Kha",
+      "so_ngay": 15,
+      "phong_ban": "Nhóm Vòng tròn số 1",
+      "ti_le": 60.0
+    },
+    {
+      "ten": "2208147-Phạm Thị Hạnh",
+      "so_ngay": 2,
+      "phong_ban": "Phòng Hành chính - Nhân sự",
+      "ti_le": 8.0
+    },
+    {
+      "ten": "2509566-Hoàng Thị Ninh",
+      "so_ngay": 1,
+      "phong_ban": null,
+      "ti_le": 4.0
+    },
+    {
+      "ten": "2604596-Nguyễn Thị Hoài",
+      "so_ngay": 1,
+      "phong_ban": "Phòng Kinh Doanh",
+      "ti_le": 4.0
+    }
+  ],
+  "module4_by_dept_apr": [
+    {
+      "phong_ban": "Nhóm Vòng tròn số 3",
+      "tong_lan_ck": 78,
+      "so_ngay": 28,
+      "hc": 3,
+      "expected": 75,
+      "ti_le": 104.0
+    },
+    {
+      "phong_ban": "Phòng Hành chính - Nhân sự",
+      "tong_lan_ck": 125,
+      "so_ngay": 29,
+      "hc": 5,
+      "expected": 125,
+      "ti_le": 100.0
+    },
+    {
+      "phong_ban": "Nhóm Vòng tròn số 2",
+      "tong_lan_ck": 49,
+      "so_ngay": 25,
+      "hc": 2,
+      "expected": 50,
+      "ti_le": 98.0
+    },
+    {
+      "phong_ban": "Phòng Kế toán",
+      "tong_lan_ck": 146,
+      "so_ngay": 26,
+      "hc": 6,
+      "expected": 150,
+      "ti_le": 97.3
+    },
+    {
+      "phong_ban": "BKEShop - Viết sách",
+      "tong_lan_ck": 118,
+      "so_ngay": 27,
+      "hc": 5,
+      "expected": 125,
+      "ti_le": 94.4
+    },
+    {
+      "phong_ban": "Phòng Trợ lý",
+      "tong_lan_ck": 94,
+      "so_ngay": 25,
+      "hc": 4,
+      "expected": 100,
+      "ti_le": 94.0
+    },
+    {
+      "phong_ban": "Phòng Tư Vấn 3 Gốc",
+      "tong_lan_ck": 345,
+      "so_ngay": 29,
+      "hc": 15,
+      "expected": 375,
+      "ti_le": 92.0
+    },
+    {
+      "phong_ban": "BKEShop - Kinh doanh vận hành",
+      "tong_lan_ck": 152,
+      "so_ngay": 28,
+      "hc": 7,
+      "expected": 175,
+      "ti_le": 86.9
+    },
+    {
+      "phong_ban": "Hội Khai Minh",
+      "tong_lan_ck": 106,
+      "so_ngay": 26,
+      "hc": 5,
+      "expected": 125,
+      "ti_le": 84.8
+    },
+    {
+      "phong_ban": "Nhóm Vòng tròn số 1",
+      "tong_lan_ck": 210,
+      "so_ngay": 27,
+      "hc": 11,
+      "expected": 275,
+      "ti_le": 76.4
+    },
+    {
+      "phong_ban": "Phòng Công nghệ",
+      "tong_lan_ck": 23,
+      "so_ngay": 23,
+      "hc": 2,
+      "expected": 50,
+      "ti_le": 46.0
+    },
+    {
+      "phong_ban": "Phòng Marketing",
+      "tong_lan_ck": 220,
+      "so_ngay": 28,
+      "hc": 22,
+      "expected": 550,
+      "ti_le": 40.0
+    },
+    {
+      "phong_ban": "Phòng Kinh Doanh",
+      "tong_lan_ck": 1,
+      "so_ngay": 1,
+      "hc": 2,
+      "expected": 50,
+      "ti_le": 2.0
+    }
+  ],
+  "module4_no_checkin": [
+    {
+      "Họ và tên": "Trần Việt Quân",
+      "Phòng ban": "Ban Tài chính",
+      "Bộ phận": "Giáo dục 3 gốc",
+      "Khu vực": ""
+    },
+    {
+      "Họ và tên": "Lê Văn Nga",
+      "Phòng ban": "Phòng Marketing",
+      "Bộ phận": "CTCP Sách Tinh Hoa",
+      "Khu vực": ""
+    },
+    {
+      "Họ và tên": "Nguyễn Thị Ngọc",
+      "Phòng ban": "Phòng Kinh doanh",
+      "Bộ phận": "CTCP Sách Tinh Hoa",
+      "Khu vực": ""
+    },
+    {
+      "Họ và tên": "Nguyễn Thị Hằng",
+      "Phòng ban": "Phòng Marketing",
+      "Bộ phận": "CTCP Sách Tinh Hoa",
+      "Khu vực": ""
+    },
+    {
+      "Họ và tên": "Nguyễn Thị Khuyên",
+      "Phòng ban": "Phòng Marketing",
+      "Bộ phận": "CTCP Sách Tinh Hoa",
+      "Khu vực": ""
+    },
+    {
+      "Họ và tên": "Nguyễn Hoàng Sơn",
+      "Phòng ban": "Phòng Kinh Doanh",
+      "Bộ phận": "CTCP Sách Tinh Hoa",
+      "Khu vực": ""
+    },
+    {
+      "Họ và tên": "Nguyễn Ngọc Việt",
+      "Phòng ban": "Phòng Marketing",
+      "Bộ phận": "CTCP Sách Tinh Hoa",
+      "Khu vực": ""
+    },
+    {
+      "Họ và tên": "Nguyễn Thị Huyền",
+      "Phòng ban": "CTCP DNXH Sống Tử Tế",
+      "Bộ phận": "CTCP DNXH Sống Tử Tế",
+      "Khu vực": ""
+    },
+    {
+      "Họ và tên": "Nguyễn Thị Châu Giang",
+      "Phòng ban": "Phòng Công nghệ",
+      "Bộ phận": "Vận hành",
+      "Khu vực": ""
+    },
+    {
+      "Họ và tên": "Tân Hải Đạt",
+      "Phòng ban": "Nhóm Vòng tròn số 1",
+      "Bộ phận": "Rừng 3 gốc",
+      "Khu vực": ""
+    },
+    {
+      "Họ và tên": "Võ Thụy Thùy Trang",
+      "Phòng ban": "Nhóm Vòng tròn số 1",
+      "Bộ phận": "Rừng 3 gốc",
+      "Khu vực": ""
+    },
+    {
+      "Họ và tên": "Nguyễn Thị Thanh Minh",
+      "Phòng ban": "Phòng Marketing",
+      "Bộ phận": "Giáo dục 3 gốc",
+      "Khu vực": ""
+    },
+    {
+      "Họ và tên": "Mai Thị Như Ảnh",
+      "Phòng ban": "Phòng Tư Vấn 3 Gốc",
+      "Bộ phận": "Giáo dục 3 gốc",
+      "Khu vực": ""
+    },
+    {
+      "Họ và tên": "Nguyễn Hương Ly",
+      "Phòng ban": "Phòng Tư Vấn 3 Gốc",
+      "Bộ phận": "Giáo dục 3 gốc",
+      "Khu vực": ""
+    },
+    {
+      "Họ và tên": "Vũ Thị Hương Giang",
+      "Phòng ban": "Phòng Marketing",
+      "Bộ phận": "CTCP Sách Tinh Hoa",
+      "Khu vực": ""
+    },
+    {
+      "Họ và tên": "Hoàng Thị Hằng",
+      "Phòng ban": "Phòng Kinh doanh",
+      "Bộ phận": "CTCP Sách Tinh Hoa",
+      "Khu vực": ""
+    },
+    {
+      "Họ và tên": "ĐÀO TUẤN NINH",
+      "Phòng ban": "Phòng Marketing",
+      "Bộ phận": "CTCP Sách Tinh Hoa",
+      "Khu vực": ""
+    },
+    {
+      "Họ và tên": "Phan Huyền Ngọc",
+      "Phòng ban": "Phòng Marketing",
+      "Bộ phận": "CTCP Sách Tinh Hoa",
+      "Khu vực": ""
+    },
+    {
+      "Họ và tên": "Vũ Thị Diệu Linh",
+      "Phòng ban": "Phòng Marketing",
+      "Bộ phận": "CTCP Sách Tinh Hoa",
+      "Khu vực": ""
+    },
+    {
+      "Họ và tên": "Lê Thu Thùy",
+      "Phòng ban": "Phòng Kinh doanh",
+      "Bộ phận": "CTCP Sách Tinh Hoa",
+      "Khu vực": ""
+    },
+    {
+      "Họ và tên": "Trần Thị Thu Trang",
+      "Phòng ban": "Phòng Marketing",
+      "Bộ phận": "CTCP Sách Tinh Hoa",
+      "Khu vực": ""
+    },
+    {
+      "Họ và tên": "Nguyễn Thị Hiền",
+      "Phòng ban": "Phòng Kinh doanh",
+      "Bộ phận": "CTCP Sách Tinh Hoa",
+      "Khu vực": ""
+    },
+    {
+      "Họ và tên": "Thiều Thu Hiền",
+      "Phòng ban": "Phòng Kinh doanh",
+      "Bộ phận": "CTCP Sách Tinh Hoa",
+      "Khu vực": ""
+    },
+    {
+      "Họ và tên": "Nguyễn Thanh Tùng",
+      "Phòng ban": "Phòng Marketing",
+      "Bộ phận": "CTCP Sách Tinh Hoa",
+      "Khu vực": ""
+    },
+    {
+      "Họ và tên": "Dương Trần Ngọc Linh",
+      "Phòng ban": "Phòng Marketing",
+      "Bộ phận": "CTCP Sách Tinh Hoa",
+      "Khu vực": ""
+    },
+    {
+      "Họ và tên": "Nguyễn Thị Thu Thảo",
+      "Phòng ban": "Phòng Kinh doanh",
+      "Bộ phận": "CTCP Sách Tinh Hoa",
+      "Khu vực": ""
+    },
+    {
+      "Họ và tên": "Lê Thị Lệ",
+      "Phòng ban": "Phòng Kinh doanh",
+      "Bộ phận": "CTCP Sách Tinh Hoa",
+      "Khu vực": ""
+    },
+    {
+      "Họ và tên": "Võ Thị Ngọc Tâm",
+      "Phòng ban": "Phòng Kinh doanh",
+      "Bộ phận": "CTCP Sách Tinh Hoa",
+      "Khu vực": ""
+    },
+    {
+      "Họ và tên": "Phạm Thị Thu Ngân",
+      "Phòng ban": "Phòng Marketing",
+      "Bộ phận": "CTCP Sách Tinh Hoa",
+      "Khu vực": ""
+    },
+    {
+      "Họ và tên": "Nguyễn Đại Hải",
+      "Phòng ban": null,
+      "Bộ phận": "CTCP DNXH Sống Tử Tế",
+      "Khu vực": ""
+    },
+    {
+      "Họ và tên": "Vũ Thị Tuyết Hằng",
+      "Phòng ban": "BKEShop - Kinh doanh vận hành",
+      "Bộ phận": "BKEShop",
+      "Khu vực": ""
+    }
+  ],
+  "module4_no_checkin_count": 31,
+  "module4_expected_total": 101,
+  "module4_actual_checked": 70,
+  "module4_daily_apr": [
+    {
+      "date": "2026-04-01",
+      "cnt": 68
+    },
+    {
+      "date": "2026-04-02",
+      "cnt": 65
+    },
+    {
+      "date": "2026-04-03",
+      "cnt": 66
+    },
+    {
+      "date": "2026-04-04",
+      "cnt": 66
+    },
+    {
+      "date": "2026-04-05",
+      "cnt": 13
+    },
+    {
+      "date": "2026-04-06",
+      "cnt": 66
+    },
+    {
+      "date": "2026-04-07",
+      "cnt": 67
+    },
+    {
+      "date": "2026-04-08",
+      "cnt": 67
+    },
+    {
+      "date": "2026-04-09",
+      "cnt": 66
+    },
+    {
+      "date": "2026-04-10",
+      "cnt": 66
+    },
+    {
+      "date": "2026-04-11",
+      "cnt": 62
+    },
+    {
+      "date": "2026-04-12",
+      "cnt": 15
+    },
+    {
+      "date": "2026-04-13",
+      "cnt": 66
+    },
+    {
+      "date": "2026-04-14",
+      "cnt": 67
+    },
+    {
+      "date": "2026-04-15",
+      "cnt": 68
+    },
+    {
+      "date": "2026-04-16",
+      "cnt": 67
+    },
+    {
+      "date": "2026-04-17",
+      "cnt": 64
+    },
+    {
+      "date": "2026-04-18",
+      "cnt": 63
+    },
+    {
+      "date": "2026-04-19",
+      "cnt": 17
+    },
+    {
+      "date": "2026-04-20",
+      "cnt": 68
+    },
+    {
+      "date": "2026-04-21",
+      "cnt": 69
+    },
+    {
+      "date": "2026-04-22",
+      "cnt": 67
+    },
+    {
+      "date": "2026-04-23",
+      "cnt": 66
+    },
+    {
+      "date": "2026-04-24",
+      "cnt": 66
+    },
+    {
+      "date": "2026-04-25",
+      "cnt": 63
+    },
+    {
+      "date": "2026-04-26",
+      "cnt": 18
+    },
+    {
+      "date": "2026-04-27",
+      "cnt": 26
+    },
+    {
+      "date": "2026-04-28",
+      "cnt": 63
+    },
+    {
+      "date": "2026-04-29",
+      "cnt": 63
+    }
+  ],
+  "module4_leave_by_type": [
+    {
+      "name": "Nghỉ hưởng lương",
+      "count": 24
+    },
+    {
+      "name": "Nghỉ không lương",
+      "count": 8
+    }
+  ],
+  "module4_leave_by_dept": [
+    {
+      "phong_ban": "Phòng Marketing",
+      "tong_ngay": 12.5
+    },
+    {
+      "phong_ban": "Nhóm Vòng tròn số 1",
+      "tong_ngay": 9.5
+    },
+    {
+      "phong_ban": "Phòng Trợ lý",
+      "tong_ngay": 9.5
+    },
+    {
+      "phong_ban": "Phòng Hành chính - Nhân sự",
+      "tong_ngay": 7.5
+    },
+    {
+      "phong_ban": "BKEShop - Viết sách",
+      "tong_ngay": 5.0
+    },
+    {
+      "phong_ban": "Phòng Kế toán",
+      "tong_ngay": 4.5
+    },
+    {
+      "phong_ban": "Nhóm Vòng tròn số 3",
+      "tong_ngay": 4.0
+    },
+    {
+      "phong_ban": "Phòng Công nghệ",
+      "tong_ngay": 1.0
+    },
+    {
+      "phong_ban": "BKEShop - Kinh doanh vận hành",
+      "tong_ngay": 0.5
+    },
+    {
+      "phong_ban": "Phòng Kinh Doanh",
+      "tong_ngay": 0.5
+    }
+  ],
+  "module4_leave_total_days": 54.5,
+  "module4_leave_total_records": 32,
+  "module5_total_responses": 47,
+  "module5_video": [
+    {
+      "name": "Đã xem 100%",
+      "count": 39
+    },
+    {
+      "name": "Chưa xem trọn vẹn",
+      "count": 8
+    }
+  ],
+  "module5_samples": [
+    {
+      "ten": "Bùi Thị Thu Thảo",
+      "video": "Chưa trọn vẹn",
+      "gia_tri": "- Mang lại những nội dung triết lý sống hướng mọi người đến với tư duy và cách sống tỉnh thức, 3 gốc, bình an và sáng suốt, tự do hơn.\n- Tạo ra những nội dung gần gũi, thấu hiểu, thuyết phục chạm insi...",
+      "nang_cao": "Đào sâu hơn vào insight khách hàng mục tiêu để thấu hiểu khách hàng. \nTạo thêm nhiều nội dung giá trị hơn, sâu sắc hơn, đúng insight hơn để mang đến sự chuyển hóa sâu sắc và tỷ lệ chuyển đổi HV cao hơ...",
+      "muc_tieu": "- Tiếp tục sáng tạo nội dung truyền thông với mục tiêu chung của team gieo hạt là 1 triệu followers cho kênh Fanpage TVQ\n- Đầu tư nhiều hơn vào nội dung truyền thông để tối ưu tỷ lệ chuyển đổi và tiếp..."
+    },
+    {
+      "ten": "Nguyễn Thị Toàn ",
+      "video": "Đã xem 100%",
+      "gia_tri": "Lan toả khoá học của thầy tới nhiều anh chị học viên, nâng đỡ đồng nghiệp và luôn trách nhiệm đến tận cùng công việc đảm nhận",
+      "nang_cao": "Nâng cao kỹ năng sale và công nghệ",
+      "muc_tieu": "Đạt doanh thu 500tr/ 1 tháng"
+    },
+    {
+      "ten": "Đàm Thị Mai",
+      "video": "Đã xem 100%",
+      "gia_tri": "1. Chuyên gia chia sẻ về Thần số học trong lớp Đọc vị Bất kỳ ai và 1 số chương trình cho cộng đồng \n2. Xây dựng lớp Thần số học chuyên sâu (triển khai đc 2 khoá, K3 khai giảng ngày 25/3)\n3. Tìm chuyên...",
+      "nang_cao": "Kaizen lớp học đang phụ trách và phát triển lớp Tử vi",
+      "muc_tieu": "Triển khai lớp Tử vi 3 gốc (kết hợp cùng chuyên gia nhiều kinh nghiệm).\nCần Thầy dành thời gian để đánh giá và góp ý hoàn thiện dự án"
+    },
+    {
+      "ten": "Văn Thị Thuỳ Linh",
+      "video": "Đã xem 100%",
+      "gia_tri": "Truyền thông - Lan toả các dự án",
+      "nang_cao": "Học thêm phần Thiết kế để tối ưu thêm cho bài viết trên các Fanpage",
+      "muc_tieu": "Tiếp tục hướng tới mục tiêu 1 triệu followers\nCác nền tảng có sự đo lường rõ ràng để tạo động lực cho anh em\nHỗ trợ:\n- Học thêm chuyên gia từ bên ngoài\n- Xin thêm góc nhìn định hướng từ chuyên gia"
+    },
+    {
+      "ten": "Đào Thị Thụy",
+      "video": "Đã xem 100%",
+      "gia_tri": "Mình là người tạo ra giá trị cho mình và doanh nghiệp",
+      "nang_cao": "Tìm hiểu quy trình BKE bộ phận kế toán. Cùng mọi người hoàn thiện",
+      "muc_tieu": "Học hỏi, cùng mọi người cải thiện quy trình làm việc. Làm kịp thời số liệu chính xác."
+    },
+    {
+      "ten": "Kim Loan",
+      "video": "Chưa trọn vẹn",
+      "gia_tri": "Tạo ra những video nội dung chất lượng từ chia sẻ của thầy, từ đó lan toả triết lý 3 gốc tới nhiều người, tăng nhận diện cho KOC.",
+      "nang_cao": "Nhìn nhận và đánh giá lại kênh trong 3-5 tháng vừa qua, kaizen điểm còn chưa ổn để tạo ra những video chất lượng hơn",
+      "muc_tieu": "Đạt và đạt cao hơn mục tiêu về lượt view mỗi tháng đặt ra"
+    },
+    {
+      "ten": "Lê Thị Ánh- TTVN",
+      "video": "Đã xem 100%",
+      "gia_tri": "Em đang phụ trách mảng tài chính của TTVN và edit video ngắn",
+      "nang_cao": "Em muốn tập trung vào video ngắn để nâng cao độ tiếp cận học viên, tăng nhận diện cho TTVN",
+      "muc_tieu": "- rèn thân để có sức khỏe sống bình an và cống hiến\n- học chuyên sâu về sức khỏe để tự chữa bệnh cho mình\n- học chuyên sâu về truyền thông và marketing\n- nâng cao độ phủ sóng và nhận diện cho khóa nhà..."
+    },
+    {
+      "ten": "Tuyết Mai",
+      "video": "Đã xem 100%",
+      "gia_tri": "Tư vấn chăm sóc HV",
+      "nang_cao": "Mình đã trải nghiệm và thực hành về sản phẩm BKE, là sản phẩm của sản phẩm. Sắp tới đang rèn thêm tăng thêm chiều sâu chuyên môn bằng việc rèn chia sẻ, Coach cho HV trao thêm giá trị cho họ, từ đó biế...",
+      "muc_tieu": "Mục tiêu là Coach đc cho học viên để giúp họ nhìn ra đc vấn đề, chăm sóc KH VIP có khả năng lan toả rộng rãi hơn, độ sỉ. Mình đã xin học và hành thêm ở lớp khai vấn vào tháng 4. "
+    },
+    {
+      "ten": "Trương Như Hoàng Lê",
+      "video": "Chưa trọn vẹn",
+      "gia_tri": "- Kết nối được nhiều HV đến sản phẩm của công ty, mang lại doanh số cho công ty\n- Trao HV trải nghiệm về hệ sinh thái, từ đó HV có cơ hội lan toả đến nhiều người hơn nữa => lan toả giá trị của BKE đến...",
+      "nang_cao": "- Đề xuất thêm các giải pháp khi có vấn đề phát sinh\n- Bảo đảm những gì là tài sản của công ty không được sử dụng không đúng mục đích\n",
+      "muc_tieu": "- Nâng tầm kiến thức về quản trị hệ thống, quản trị kinh doanh"
+    },
+    {
+      "ten": "Tiến Đúc Kết",
+      "video": "Đã xem 100%",
+      "gia_tri": "Sale, bke shop , trợ lý",
+      "nang_cao": "Tập trung & lên kế hoạch",
+      "muc_tieu": "X2 năng suất \nCần plan và phối hợp vs team"
+    },
+    {
+      "ten": "Nguyễn Thị Thanh Minh ",
+      "video": "Đã xem 100%",
+      "gia_tri": "1. Năng lực\n- Chuyên môn: thiết kế ảnh (6-/10), LDP (7-8/10), kịch bản video (7-8/10)\n- Kiêm nhiệm: vận hành lớp học, tổ chức sự kiện, lập KH truyền thông, kết nối, lan toả\n2. Năng lượng\n- Sẵn sàng hỗ...",
+      "nang_cao": "1. Rèn luyện năng lực tập trung, xử lý theo nhóm việc trong khung giờ để tránh sao nhãng\n2. Ý thức rèn 4 kỹ thật sâu sắc",
+      "muc_tieu": "Tổ chức \n1. Tuyển sinh 100 giáo viên chất lượng hành trình Nhà giáo dục chuyển hoá\n2. Tổ chức lớp tài chính cho ba mẹ gây quỹ thiện nguyện\n3. Vận hành xong lớp 21 ngày có hiệu quả\n———\nCá nhân\nHọc xong..."
+    },
+    {
+      "ten": "Nguyễn Thị Ngọc",
+      "video": "Đã xem 100%",
+      "gia_tri": "Rà soát ghi nhận doanh thu và xuất hóa đơn đúng quy định cho BKE và STT\nGhi nhận chi phí kịp thời và đúng theo quy định\nSắp xếp hồ sơ chúng từ đầy đủ theo quy định, tối ưu chi phí cho BKE và STT",
+      "nang_cao": "Rà soát lại quy trình, rút ngắn các khâu trung gian, để tăng hiệu suất xử lý công việc ghi nhận doanh thu, đối soát công nợ nhà cung cấp, xuất hóa đơn đúng theo quy định.\nTiếp tục học tập nâng cao kiế...",
+      "muc_tieu": "Hoàn thành chứng chỉ Kế toán trưởng trong 3 tháng tới. Tôi sẽ nỗ lực để đạt được mục tiêu nâng cao trình độ và kiến thức của bản thân để áp dụng vào công việc tốt hơn."
+    },
+    {
+      "ten": "Lý Minh Vương",
+      "video": "Chưa trọn vẹn",
+      "gia_tri": "- Đảm bảo và kaizen hệ thống công nghệ tạo trải nghiệm cho học viên tại khóa ck3h\n- Ứng dụng triết lý 3 gốc vào hoạt động cộng đồng tại CK3H, GNH Thái Nguyên => lan tỏa giá trị 3 gốc tới cộng đồng\n- T...",
+      "nang_cao": "- Tìm hiểu và ứng dụng thêm AI vào công việc => tự động hóa, giảm thời gian và chia sẻ lại cho team\n- Liên hệ, liên kết các team cộng đồng VTS1, PSX, HKM tối ưu nguồn lực tổ chức hoạt động thiện nguyệ...",
+      "muc_tieu": "- Nghiên cứu và soạn bài những ứng dụng AI hay (notebooklm, gemini, ....) => đều xuất với Thầy và core team BKE tạo thành khóa học có phí tới cộng đồng\n- Cần core team BKE đồng hành, góp ý chỉnh sửa n..."
+    },
+    {
+      "ten": "Đặng Hoàng Thuận",
+      "video": "Đã xem 100%",
+      "gia_tri": "Tạo ra những sản phẩm có giá trị, phát triển các kênh social, giúp nâng cao uy tín thương hiệu của Thầy và BKE, lan toả đến nhiều người xem.",
+      "nang_cao": "Liên tục tải tiến cấu trúc video, sản phẩm truyền thông để video tiếp cận tốt hơn, tối ưu và cập nhật chính sách các nền tảng, cập nhật xu hướng xã hội.",
+      "muc_tieu": "Mục tiêu\n1. Kênh YT TVQ được đề xuất trở lại, đăng đều ổn định là kênh để tăng niềm tin của người xem đến Thầy và BKE\n2. Tiếp cận đa kênh để có cơ hội thử và kaizen, cập liên tục sản phẩm đăng trên cá..."
+    },
+    {
+      "ten": "Tuấn NA",
+      "video": "Đã xem 100%",
+      "gia_tri": "- Cùng xử lý các nút thắt, điểm nóng, việc khó Cty đang gặp\n- Phối hợp với các đối tác triển khai công việc từ định hướng AQ\n- Cùng xây dựng mô hình tổ chức xanh ngọc (khó cũng phải làm) theo định hướ...",
+      "nang_cao": "Thiết lập các chỉ số để đo lường công việc các bộ phận, từ đó có dữ liệu kaizen.\nCùng học tập, nâng cấp bản thân với ae\nSắp xếp lại nhân sự, tinh nhuệ đội ngũ",
+      "muc_tieu": "1. Bke có lời: Ưu tiên trọng số cho các dự án/nhân sự trực tiếp đóng góp Dthu\n2. Xây dựng bộ quy trình xanh ngọc: Hạnh phúc - Hiệu quả - Ý nghĩa\n3. Đào sâu thêm mảng Coach dạy con (AQ định hướng)"
+    }
+  ],
+  "module5_kw_giatri": [
+    {
+      "kw": "ai",
+      "count": 27
+    },
+    {
+      "kw": "cộng đồng",
+      "count": 20
+    },
+    {
+      "kw": "3 gốc",
+      "count": 14
+    },
+    {
+      "kw": "học viên",
+      "count": 13
+    },
+    {
+      "kw": "hỗ trợ",
+      "count": 13
+    },
+    {
+      "kw": "thầy",
+      "count": 11
+    },
+    {
+      "kw": "doanh thu",
+      "count": 10
+    },
+    {
+      "kw": "kế toán",
+      "count": 7
+    },
+    {
+      "kw": "lan tỏa",
+      "count": 6
+    },
+    {
+      "kw": "sản phẩm",
+      "count": 6
+    },
+    {
+      "kw": "đào tạo",
+      "count": 6
+    },
+    {
+      "kw": "kaizen",
+      "count": 6
+    },
+    {
+      "kw": "kinh doanh",
+      "count": 4
+    },
+    {
+      "kw": "nhân sự",
+      "count": 4
+    },
+    {
+      "kw": "tử tế",
+      "count": 4
+    }
+  ],
+  "module5_kw_nangcao": [
+    {
+      "kw": "ai",
+      "count": 30
+    },
+    {
+      "kw": "kaizen",
+      "count": 11
+    },
+    {
+      "kw": "tập trung",
+      "count": 10
+    },
+    {
+      "kw": "sản phẩm",
+      "count": 7
+    },
+    {
+      "kw": "hỗ trợ",
+      "count": 5
+    },
+    {
+      "kw": "học viên",
+      "count": 4
+    },
+    {
+      "kw": "cộng đồng",
+      "count": 4
+    },
+    {
+      "kw": "kỹ năng",
+      "count": 4
+    },
+    {
+      "kw": "học tập",
+      "count": 4
+    },
+    {
+      "kw": "kế toán",
+      "count": 3
+    },
+    {
+      "kw": "đào tạo",
+      "count": 3
+    },
+    {
+      "kw": "3 gốc",
+      "count": 3
+    },
+    {
+      "kw": "lan tỏa",
+      "count": 2
+    },
+    {
+      "kw": "truyền thông",
+      "count": 2
+    },
+    {
+      "kw": "sales",
+      "count": 2
+    }
+  ],
+  "_meta": {
+    "generated_at": "2026-05-04T22:37:03.941308",
+    "today": "2026-05-04",
+    "data_period": "tới 05/2026"
+  }
+}

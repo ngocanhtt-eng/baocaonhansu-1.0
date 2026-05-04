@@ -1,0 +1,3183 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>BKE — HR Insights Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,800&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+// Multi-CDN sequential loader with fallbacks: cdnjs → unpkg → jsdelivr
+const CDN_SCRIPTS = [
+  { name: 'React', global: 'React', urls: [
+    'https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js',
+    'https://unpkg.com/react@18.2.0/umd/react.production.min.js',
+    'https://cdn.jsdelivr.net/npm/react@18.2.0/umd/react.production.min.js',
+  ]},
+  { name: 'ReactDOM', global: 'ReactDOM', urls: [
+    'https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js',
+    'https://unpkg.com/react-dom@18.2.0/umd/react-dom.production.min.js',
+    'https://cdn.jsdelivr.net/npm/react-dom@18.2.0/umd/react-dom.production.min.js',
+  ]},
+  { name: 'react-is', global: 'ReactIs', urls: [
+    'https://cdnjs.cloudflare.com/ajax/libs/react-is/18.2.0/umd/react-is.production.min.js',
+    'https://unpkg.com/react-is@18.2.0/umd/react-is.production.min.js',
+    'https://cdn.jsdelivr.net/npm/react-is@18.2.0/umd/react-is.production.min.js',
+  ]},
+  { name: 'PropTypes', global: 'PropTypes', urls: [
+    'https://cdnjs.cloudflare.com/ajax/libs/prop-types/15.8.1/prop-types.min.js',
+    'https://unpkg.com/prop-types@15.8.1/prop-types.min.js',
+    'https://cdn.jsdelivr.net/npm/prop-types@15.8.1/prop-types.min.js',
+  ]},
+  { name: 'Recharts', global: 'Recharts', urls: [
+    'https://cdnjs.cloudflare.com/ajax/libs/recharts/2.2.0/Recharts.min.js',
+    'https://unpkg.com/recharts@2.2.0/umd/Recharts.min.js',
+    'https://cdn.jsdelivr.net/npm/recharts@2.2.0/umd/Recharts.min.js',
+  ]},
+  { name: 'Babel', global: 'Babel', urls: [
+    'https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.24.7/babel.min.js',
+    'https://unpkg.com/@babel/standalone@7.24.7/babel.min.js',
+    'https://cdn.jsdelivr.net/npm/@babel/standalone@7.24.7/babel.min.js',
+  ]},
+];
+
+const __loadStatus = {};
+
+function loadScriptWithFallback(name, urls) {
+  return new Promise((resolve, reject) => {
+    let i = 0;
+    function tryNext() {
+      if (i >= urls.length) {
+        __loadStatus[name] = { ok: false, tried: i };
+        return reject(new Error(`${name}: all ${i} CDNs failed`));
+      }
+      const url = urls[i++];
+      const s = document.createElement('script');
+      s.src = url;
+      s.crossOrigin = 'anonymous';
+      s.onload = () => {
+        __loadStatus[name] = { ok: true, url, attempt: i };
+        resolve();
+      };
+      s.onerror = () => {
+        console.warn(`${name} failed: ${url} — trying fallback...`);
+        tryNext();
+      };
+      document.head.appendChild(s);
+    }
+    tryNext();
+  });
+}
+
+async function bootstrapDashboard() {
+  try {
+    // Load all scripts sequentially (order matters: React → ReactDOM → react-is → ... → Babel)
+    for (const lib of CDN_SCRIPTS) {
+      await loadScriptWithFallback(lib.name, lib.urls);
+      if (typeof window[lib.global] === 'undefined') {
+        throw new Error(`${lib.name} loaded but global "${lib.global}" not found`);
+      }
+    }
+    // All loaded. Now load and execute the inline app script.
+    const appScript = document.getElementById('app-script');
+    const transformed = Babel.transform(appScript.textContent, { presets: ['react'] }).code;
+    new Function(transformed)();
+  } catch (err) {
+    document.getElementById('root').innerHTML = `
+      <div style="max-width:760px;margin:60px auto;padding:30px;background:#1c1917;border:1px solid #dc2626;border-radius:6px;color:#f5f5f4;font-family:system-ui">
+        <div style="color:#dc2626;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:8px">CDN Load Error</div>
+        <h2 style="margin:0 0 12px 0;font-size:22px;font-family:Georgia,serif">Không load được thư viện</h2>
+        <p style="color:#a8a29e;font-size:14px;line-height:1.5;margin-bottom:16px">${err.message}</p>
+        <p style="color:#a8a29e;font-size:13px;line-height:1.5;margin-bottom:16px">Đã thử 3 CDN (cdnjs, unpkg, jsdelivr) nhưng đều fail. Có thể do tường lửa/proxy nội bộ chặn các CDN này. Thử mở bằng mạng khác (4G/mạng nhà) để xác minh.</p>
+        <pre style="background:#0c0a09;padding:12px;border-radius:4px;font-size:11px;color:#facc15;font-family:monospace;overflow:auto">${
+          CDN_SCRIPTS.map(l => `${l.name.padEnd(12)} ${__loadStatus[l.name] ? (__loadStatus[l.name].ok ? '✓ ' + __loadStatus[l.name].url : '✗ FAILED ALL') : '⏸ skipped'}`).join('\n')
+        }</pre>
+      </div>`;
+  }
+}
+
+bootstrapDashboard();
+</script>
+<style>
+  :root {
+    --bg: #0c0a09;
+    --bg-2: #1c1917;
+    --ink: #f5f5f4;
+    --ink-2: #d6d3d1;
+    --muted: #78716c;
+    --line: #292524;
+    --accent: #d97706;       /* burnt amber */
+    --accent-2: #facc15;     /* gold */
+    --good: #65a30d;
+    --bad: #dc2626;
+    --warn: #ea580c;
+    --info: #0891b2;
+  }
+  html, body { background: var(--bg); color: var(--ink); }
+  body { font-family: 'Inter Tight', -apple-system, sans-serif; font-feature-settings: "ss01", "cv11"; }
+  .font-display { font-family: 'Fraunces', Georgia, serif; font-feature-settings: "ss01"; letter-spacing: -0.01em; }
+  .font-mono { font-family: 'JetBrains Mono', monospace; }
+  .grain {
+    position: fixed; inset: 0; pointer-events: none; opacity: 0.025; z-index: 0;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='1'/></svg>");
+  }
+  .card {
+    background: linear-gradient(180deg, rgba(28,25,23,0.6), rgba(12,10,9,0.4));
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    backdrop-filter: blur(8px);
+  }
+  .card-elev {
+    background: var(--bg-2);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+  }
+  .insight-card {
+    background:
+      radial-gradient(800px 200px at 0% 0%, rgba(217,119,6,0.08), transparent 60%),
+      linear-gradient(180deg, rgba(28,25,23,0.95), rgba(12,10,9,0.9));
+    border: 1px solid rgba(217,119,6,0.25);
+    border-left: 3px solid var(--accent);
+    border-radius: 4px;
+  }
+  .pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 3px 10px;
+    background: rgba(245,245,244,0.05);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--ink-2);
+  }
+  .tab-btn {
+    position: relative;
+    padding: 14px 0; margin-right: 32px;
+    color: var(--muted); font-size: 13px; letter-spacing: 0.04em;
+    text-transform: uppercase; font-weight: 600;
+    transition: color 0.2s;
+    cursor: pointer; border: none; background: transparent;
+  }
+  .tab-btn:hover { color: var(--ink-2); }
+  .tab-btn.active { color: var(--ink); }
+  .tab-btn.active::after {
+    content: ''; position: absolute; bottom: -1px; left: 0; right: 0; height: 2px;
+    background: var(--accent);
+  }
+  .num { font-family: 'Fraunces', Georgia, serif; font-feature-settings: "tnum"; font-weight: 600; }
+  .micro { font-size: 11px; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; }
+  table.data-tbl { width: 100%; font-size: 13px; border-collapse: collapse; }
+  table.data-tbl th { text-align: left; padding: 10px 12px; color: var(--muted); font-weight: 500; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; border-bottom: 1px solid var(--line); }
+  table.data-tbl td { padding: 10px 12px; border-bottom: 1px solid rgba(41,37,36,0.5); }
+  table.data-tbl tr:hover td { background: rgba(245,245,244,0.02); }
+  .scroll-shadow { background:
+    linear-gradient(var(--bg-2) 30%, rgba(28,25,23,0)),
+    linear-gradient(rgba(28,25,23,0), var(--bg-2) 70%) 0 100%,
+    radial-gradient(50% 0, rgba(0,0,0,0.4), transparent),
+    radial-gradient(50% 100% at 50% 100%, rgba(0,0,0,0.4), transparent) 0 100%;
+    background-repeat: no-repeat;
+    background-size: 100% 40px, 100% 40px, 100% 14px, 100% 14px;
+    background-attachment: local, local, scroll, scroll;
+  }
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--line); border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+
+  @keyframes fade-up { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  .fade-up { animation: fade-up 0.5s cubic-bezier(0.16,1,0.3,1) both; }
+</style>
+</head>
+<body class="min-h-screen">
+<div class="grain"></div>
+<div id="root"></div>
+
+<script id="hr-data" type="application/json">{
+  "module1_overview": {
+    "total": 351,
+    "active": 101,
+    "official": 63,
+    "probation": 38,
+    "left": 250
+  },
+  "module1_by_bo_phan": [
+    {
+      "name": "CTCP Sách Tinh Hoa",
+      "count": 25
+    },
+    {
+      "name": "Giáo dục 3 gốc",
+      "count": 25
+    },
+    {
+      "name": "Rừng 3 gốc",
+      "count": 15
+    },
+    {
+      "name": "Vận hành",
+      "count": 15
+    },
+    {
+      "name": "R&D",
+      "count": 9
+    },
+    {
+      "name": "BKEShop",
+      "count": 8
+    },
+    {
+      "name": "CTCP DNXH Sống Tử Tế",
+      "count": 4
+    }
+  ],
+  "module1_by_phong_ban": [
+    {
+      "name": "Phòng Marketing",
+      "count": 22
+    },
+    {
+      "name": "Phòng Tư Vấn 3 Gốc",
+      "count": 15
+    },
+    {
+      "name": "Nhóm Vòng tròn số 1",
+      "count": 11
+    },
+    {
+      "name": "Phòng Kinh doanh",
+      "count": 8
+    },
+    {
+      "name": "BKEShop - Kinh doanh vận hành",
+      "count": 7
+    },
+    {
+      "name": "Phòng Kế toán",
+      "count": 6
+    },
+    {
+      "name": "Phòng Hành chính - Nhân sự",
+      "count": 5
+    },
+    {
+      "name": "Hội Khai Minh",
+      "count": 5
+    },
+    {
+      "name": "BKEShop - Viết sách",
+      "count": 5
+    },
+    {
+      "name": "Phòng Trợ lý",
+      "count": 4
+    },
+    {
+      "name": "Nhóm Vòng tròn số 3",
+      "count": 3
+    },
+    {
+      "name": "(Không xác định)",
+      "count": 2
+    },
+    {
+      "name": "Nhóm Vòng tròn số 2",
+      "count": 2
+    },
+    {
+      "name": "Phòng Kinh Doanh",
+      "count": 2
+    },
+    {
+      "name": "Phòng Công nghệ",
+      "count": 2
+    },
+    {
+      "name": "Ban Tài chính",
+      "count": 1
+    },
+    {
+      "name": "CTCP DNXH Sống Tử Tế",
+      "count": 1
+    }
+  ],
+  "module1_by_cap_bac": [
+    {
+      "name": "Nhân viên",
+      "count": 71
+    },
+    {
+      "name": "CTV",
+      "count": 13
+    },
+    {
+      "name": "Trưởng phòng",
+      "count": 9
+    },
+    {
+      "name": "Trưởng nhóm",
+      "count": 5
+    },
+    {
+      "name": "Chuyên gia",
+      "count": 2
+    },
+    {
+      "name": "Phó phòng",
+      "count": 1
+    }
+  ],
+  "module1_by_gioi_tinh": [
+    {
+      "name": "Nữ",
+      "count": 65
+    },
+    {
+      "name": "Nam",
+      "count": 35
+    },
+    {
+      "name": "(Không rõ)",
+      "count": 1
+    }
+  ],
+  "module1_by_hinh_thuc": [
+    {
+      "name": "Online",
+      "count": 52
+    },
+    {
+      "name": "Offline",
+      "count": 46
+    },
+    {
+      "name": "50-50",
+      "count": 2
+    },
+    {
+      "name": "(Không rõ)",
+      "count": 1
+    }
+  ],
+  "module1_by_hdld": [
+    {
+      "name": "Không xác định thời hạn",
+      "count": 35
+    },
+    {
+      "name": "Chưa rõ",
+      "count": 34
+    },
+    {
+      "name": "Xác định thời hạn",
+      "count": 11
+    },
+    {
+      "name": "Dịch vụ",
+      "count": 10
+    },
+    {
+      "name": "Chính thức (chưa phân loại)",
+      "count": 5
+    },
+    {
+      "name": "Thử việc",
+      "count": 4
+    },
+    {
+      "name": "Cộng tác viên",
+      "count": 1
+    },
+    {
+      "name": "Chưa ký HĐ",
+      "count": 1
+    }
+  ],
+  "module1_by_tenure": [
+    {
+      "name": "< 1 năm",
+      "count": 37
+    },
+    {
+      "name": "1–2 năm",
+      "count": 21
+    },
+    {
+      "name": "2–3 năm",
+      "count": 8
+    },
+    {
+      "name": "3–5 năm",
+      "count": 23
+    },
+    {
+      "name": "5+ năm",
+      "count": 12
+    }
+  ],
+  "module1_by_age": [
+    {
+      "name": "< 25",
+      "count": 20
+    },
+    {
+      "name": "25–29",
+      "count": 15
+    },
+    {
+      "name": "30–34",
+      "count": 30
+    },
+    {
+      "name": "35–39",
+      "count": 22
+    },
+    {
+      "name": "40–49",
+      "count": 11
+    },
+    {
+      "name": "50+",
+      "count": 2
+    },
+    {
+      "name": "(Không rõ)",
+      "count": 1
+    }
+  ],
+  "module2_monthly": [
+    {
+      "month": "2024-11",
+      "vao": 5,
+      "nghi": 2,
+      "net": 3
+    },
+    {
+      "month": "2024-12",
+      "vao": 4,
+      "nghi": 4,
+      "net": 0
+    },
+    {
+      "month": "2025-01",
+      "vao": 5,
+      "nghi": 4,
+      "net": 1
+    },
+    {
+      "month": "2025-02",
+      "vao": 1,
+      "nghi": 7,
+      "net": -6
+    },
+    {
+      "month": "2025-03",
+      "vao": 12,
+      "nghi": 3,
+      "net": 9
+    },
+    {
+      "month": "2025-04",
+      "vao": 20,
+      "nghi": 1,
+      "net": 19
+    },
+    {
+      "month": "2025-05",
+      "vao": 4,
+      "nghi": 6,
+      "net": -2
+    },
+    {
+      "month": "2025-06",
+      "vao": 2,
+      "nghi": 7,
+      "net": -5
+    },
+    {
+      "month": "2025-07",
+      "vao": 14,
+      "nghi": 11,
+      "net": 3
+    },
+    {
+      "month": "2025-08",
+      "vao": 6,
+      "nghi": 18,
+      "net": -12
+    },
+    {
+      "month": "2025-09",
+      "vao": 10,
+      "nghi": 5,
+      "net": 5
+    },
+    {
+      "month": "2025-10",
+      "vao": 0,
+      "nghi": 0,
+      "net": 0
+    },
+    {
+      "month": "2025-11",
+      "vao": 1,
+      "nghi": 5,
+      "net": -4
+    },
+    {
+      "month": "2025-12",
+      "vao": 0,
+      "nghi": 2,
+      "net": -2
+    },
+    {
+      "month": "2026-01",
+      "vao": 2,
+      "nghi": 0,
+      "net": 2
+    },
+    {
+      "month": "2026-02",
+      "vao": 1,
+      "nghi": 0,
+      "net": 1
+    },
+    {
+      "month": "2026-03",
+      "vao": 4,
+      "nghi": 6,
+      "net": -2
+    },
+    {
+      "month": "2026-04",
+      "vao": 2,
+      "nghi": 0,
+      "net": 2
+    },
+    {
+      "month": "2026-05",
+      "vao": 0,
+      "nghi": 0,
+      "net": 0
+    }
+  ],
+  "module2_turnover_by_dept": [
+    {
+      "bo_phan": "Vận hành",
+      "so_nghi": 24,
+      "hien_co": 15,
+      "turnover_pct": 61.5
+    },
+    {
+      "bo_phan": "Giáo dục 3 gốc",
+      "so_nghi": 15,
+      "hien_co": 25,
+      "turnover_pct": 37.5
+    },
+    {
+      "bo_phan": "Rừng 3 gốc",
+      "so_nghi": 14,
+      "hien_co": 15,
+      "turnover_pct": 48.3
+    },
+    {
+      "bo_phan": "CTCP DNXH Sống Tử Tế",
+      "so_nghi": 7,
+      "hien_co": 4,
+      "turnover_pct": 63.6
+    },
+    {
+      "bo_phan": "R&D",
+      "so_nghi": 6,
+      "hien_co": 9,
+      "turnover_pct": 40.0
+    },
+    {
+      "bo_phan": "BKEShop",
+      "so_nghi": 2,
+      "hien_co": 8,
+      "turnover_pct": 20.0
+    },
+    {
+      "bo_phan": "CTCP Sách Tinh Hoa",
+      "so_nghi": 1,
+      "hien_co": 25,
+      "turnover_pct": 3.8
+    }
+  ],
+  "module2_legacy_left_no_dept": 181,
+  "module2_reasons": [
+    {
+      "reason": "Cắt BHXH TTVN",
+      "count": 16
+    },
+    {
+      "reason": "Nhân sự xin nghỉ",
+      "count": 13
+    },
+    {
+      "reason": "Theo nguyện vọng cá nhân",
+      "count": 10
+    },
+    {
+      "reason": "Chuyển sang đơn vị khác",
+      "count": 7
+    },
+    {
+      "reason": "Khác (chi tiết trong note)",
+      "count": 6
+    },
+    {
+      "reason": "DC3G sang TTVN",
+      "count": 2
+    },
+    {
+      "reason": "Dừng nhận lương / tự đóng BH",
+      "count": 2
+    },
+    {
+      "reason": "Xin về quê mẹ ốm - Tiếp tục phụng sự nếu cần",
+      "count": 1
+    }
+  ],
+  "module2_no_reason": 173,
+  "module2_hd_active_by_type": [
+    {
+      "name": "5. Không thời hạn",
+      "count": 39
+    },
+    {
+      "name": "1. Dịch vụ",
+      "count": 35
+    },
+    {
+      "name": "3. Có thời hạn 1 năm",
+      "count": 27
+    },
+    {
+      "name": "4. Có thời hạn 3 năm",
+      "count": 5
+    },
+    {
+      "name": "2. Thử việc",
+      "count": 2
+    }
+  ],
+  "module2_expiring_contracts": [
+    {
+      "ten": "Phạm Thị Kim Loan",
+      "phong_ban": "Phòng Marketing",
+      "loai_hd": "3. Có thời hạn 1 năm",
+      "toi_ngay": "17/05/2026",
+      "days_left": 13
+    },
+    {
+      "ten": "Phạm Hải Huyền",
+      "phong_ban": "Phòng Marketing",
+      "loai_hd": "2. Thử việc",
+      "toi_ngay": "25/05/2026",
+      "days_left": 21
+    },
+    {
+      "ten": "Âu Thị Hồng Ánh",
+      "phong_ban": "Hội Khai Minh",
+      "loai_hd": "3. Có thời hạn 1 năm",
+      "toi_ngay": "31/05/2026",
+      "days_left": 27
+    },
+    {
+      "ten": "Nguyễn Thị Ngọc",
+      "phong_ban": "Phòng Kế toán",
+      "loai_hd": "3. Có thời hạn 1 năm",
+      "toi_ngay": "31/05/2026",
+      "days_left": 27
+    },
+    {
+      "ten": "Huỳnh Thị Kim Anh",
+      "phong_ban": "CTCP DNXH Sống Tử Tế",
+      "loai_hd": "3. Có thời hạn 1 năm",
+      "toi_ngay": "10/06/2026",
+      "days_left": 37
+    },
+    {
+      "ten": "Nguyễn Thị Huyền",
+      "phong_ban": "CTCP DNXH Sống Tử Tế",
+      "loai_hd": "3. Có thời hạn 1 năm",
+      "toi_ngay": "10/06/2026",
+      "days_left": 37
+    },
+    {
+      "ten": "Lương Thị Ánh Tuyết",
+      "phong_ban": "CTCP DNXH Sống Tử Tế",
+      "loai_hd": "3. Có thời hạn 1 năm",
+      "toi_ngay": "10/06/2026",
+      "days_left": 37
+    },
+    {
+      "ten": "Trần Văn Tiến",
+      "phong_ban": "Phòng Tư Vấn 3 Gốc",
+      "loai_hd": "3. Có thời hạn 1 năm",
+      "toi_ngay": "30/06/2026",
+      "days_left": 57
+    },
+    {
+      "ten": "Bùi Thị Thu Thảo",
+      "phong_ban": "Phòng Marketing",
+      "loai_hd": "3. Có thời hạn 1 năm",
+      "toi_ngay": "30/06/2026",
+      "days_left": 57
+    },
+    {
+      "ten": "Trần Thị Thu Sương",
+      "phong_ban": "CTCP DNXH Sống Tử Tế",
+      "loai_hd": "3. Có thời hạn 1 năm",
+      "toi_ngay": "30/06/2026",
+      "days_left": 57
+    },
+    {
+      "ten": "Lê Văn Nga",
+      "phong_ban": "Phòng Marketing",
+      "loai_hd": "3. Có thời hạn 1 năm",
+      "toi_ngay": "04/07/2026",
+      "days_left": 61
+    },
+    {
+      "ten": "Nguyễn Văn Thông",
+      "phong_ban": "Phòng Hành chính",
+      "loai_hd": "3. Có thời hạn 1 năm",
+      "toi_ngay": "23/07/2026",
+      "days_left": 80
+    },
+    {
+      "ten": "Nguyễn Thị Thùy Linh",
+      "phong_ban": "Phòng Kế toán",
+      "loai_hd": "3. Có thời hạn 1 năm",
+      "toi_ngay": "31/07/2026",
+      "days_left": 88
+    },
+    {
+      "ten": "Trần Thị Ngọc Anh",
+      "phong_ban": "Phòng Hành chính - Nhân sự",
+      "loai_hd": "3. Có thời hạn 1 năm",
+      "toi_ngay": "31/08/2026",
+      "days_left": 119
+    },
+    {
+      "ten": "Nguyễn Thị Lan Hương",
+      "phong_ban": "Ban Điều Hành",
+      "loai_hd": "3. Có thời hạn 1 năm",
+      "toi_ngay": "07/09/2026",
+      "days_left": 126
+    },
+    {
+      "ten": "Nguyễn Hoàng Sơn",
+      "phong_ban": "Phòng Kinh Doanh",
+      "loai_hd": "3. Có thời hạn 1 năm",
+      "toi_ngay": "30/09/2026",
+      "days_left": 149
+    },
+    {
+      "ten": "Hồ Kháng Trực",
+      "phong_ban": "Hội Khai Minh",
+      "loai_hd": "3. Có thời hạn 1 năm",
+      "toi_ngay": "31/10/2026",
+      "days_left": 180
+    }
+  ],
+  "module2_expiring_count": 17,
+  "module2_expired_active_count": 7,
+  "module3_monthly": [
+    {
+      "month": "2025-01",
+      "tong": 1140683590.0,
+      "hc": 109,
+      "avg": 10464987.064220183
+    },
+    {
+      "month": "2025-02",
+      "tong": 1145889590.0,
+      "hc": 113,
+      "avg": 10140615.840707965
+    },
+    {
+      "month": "2025-03",
+      "tong": 1194758658.154,
+      "hc": 119,
+      "avg": 10039988.723983193
+    },
+    {
+      "month": "2025-04",
+      "tong": 1168931603.7010002,
+      "hc": 114,
+      "avg": 10253785.997377194
+    },
+    {
+      "month": "2025-05",
+      "tong": 1156937829.617,
+      "hc": 114,
+      "avg": 10148577.452780703
+    },
+    {
+      "month": "2025-06",
+      "tong": 1119854442.0770001,
+      "hc": 107,
+      "avg": 10465929.365205608
+    },
+    {
+      "month": "2025-07",
+      "tong": 882129608.6344,
+      "hc": 84,
+      "avg": 10501542.959933333
+    },
+    {
+      "month": "2025-08",
+      "tong": 917008629.461,
+      "hc": 82,
+      "avg": 11183032.06659756
+    },
+    {
+      "month": "2025-09",
+      "tong": 978811122.006,
+      "hc": 86,
+      "avg": 11381524.674488373
+    },
+    {
+      "month": "2025-10",
+      "tong": 856021908.1489999,
+      "hc": 82,
+      "avg": 10439291.562792681
+    },
+    {
+      "month": "2025-11",
+      "tong": 853824426.6700001,
+      "hc": 80,
+      "avg": 10672805.333375001
+    },
+    {
+      "month": "2025-12",
+      "tong": 746419316.0,
+      "hc": 72,
+      "avg": 10366934.944444444
+    },
+    {
+      "month": "2026-01",
+      "tong": 965410684.3333,
+      "hc": 81,
+      "avg": 11918650.423867902
+    },
+    {
+      "month": "2026-02",
+      "tong": 913436410.003,
+      "hc": 84,
+      "avg": 10874242.97622619
+    },
+    {
+      "month": "2026-03",
+      "tong": 1011281627.876,
+      "hc": 85,
+      "avg": 11897430.916188236
+    }
+  ],
+  "module3_by_dept_latest": [
+    {
+      "phong_ban": "Phòng Tư Vấn 3 Gốc",
+      "tong": 237351706.942,
+      "hc": 14,
+      "avg": 16953693.0
+    },
+    {
+      "phong_ban": "Nhóm Vòng tròn số 1",
+      "tong": 130000000.0,
+      "hc": 11,
+      "avg": 11818182.0
+    },
+    {
+      "phong_ban": "Phòng Marketing",
+      "tong": 88091442.308,
+      "hc": 11,
+      "avg": 8008313.0
+    },
+    {
+      "phong_ban": "Phòng Trợ lý",
+      "tong": 79076923.08,
+      "hc": 8,
+      "avg": 9884615.0
+    },
+    {
+      "phong_ban": "Nhóm Vòng tròn số 3",
+      "tong": 73336769.23,
+      "hc": 3,
+      "avg": 24445590.0
+    },
+    {
+      "phong_ban": "Phòng Kế toán",
+      "tong": 72000000.0,
+      "hc": 5,
+      "avg": 14400000.0
+    },
+    {
+      "phong_ban": "Hội Khai Minh",
+      "tong": 66277778.0,
+      "hc": 5,
+      "avg": 13255556.0
+    },
+    {
+      "phong_ban": "Phòng Hành chính - Nhân sự",
+      "tong": 63615384.62,
+      "hc": 6,
+      "avg": 10602564.0
+    },
+    {
+      "phong_ban": "Phòng Công nghệ",
+      "tong": 62333334.0,
+      "hc": 3,
+      "avg": 20777778.0
+    },
+    {
+      "phong_ban": "BKEShop - Viết sách",
+      "tong": 59038461.541999996,
+      "hc": 5,
+      "avg": 11807692.0
+    },
+    {
+      "phong_ban": "Nhóm Vòng tròn số 2",
+      "tong": 30000000.0,
+      "hc": 3,
+      "avg": 10000000.0
+    },
+    {
+      "phong_ban": "BKEShop - Kinh doanh vận hành",
+      "tong": 29232991.231,
+      "hc": 6,
+      "avg": 4872165.0
+    },
+    {
+      "phong_ban": "Game 3 Gốc",
+      "tong": 10000000.0,
+      "hc": 1,
+      "avg": 10000000.0
+    },
+    {
+      "phong_ban": "Phòng Hành chính",
+      "tong": 4923076.923,
+      "hc": 1,
+      "avg": 4923077.0
+    },
+    {
+      "phong_ban": "Phòng Hành chính - Nhân sự (Nhân sự)",
+      "tong": 3100000.0,
+      "hc": 1,
+      "avg": 3100000.0
+    },
+    {
+      "phong_ban": "Ban Tài chính",
+      "tong": 2903760.0,
+      "hc": 2,
+      "avg": 1451880.0
+    }
+  ],
+  "module3_latest_month": "2026-03",
+  "module3_salary_dist_latest": [
+    {
+      "name": "< 5tr",
+      "count": 13
+    },
+    {
+      "name": "5–8tr",
+      "count": 14
+    },
+    {
+      "name": "8–12tr",
+      "count": 20
+    },
+    {
+      "name": "12–16tr",
+      "count": 21
+    },
+    {
+      "name": "16–20tr",
+      "count": 4
+    },
+    {
+      "name": "20–30tr",
+      "count": 10
+    },
+    {
+      "name": "30tr+",
+      "count": 3
+    }
+  ],
+  "module3_by_dept_t3_2026": [
+    {
+      "phong_ban": "Phòng Tư Vấn 3 Gốc",
+      "tong": 237351706.942,
+      "hc": 14,
+      "avg": 16953693.0
+    },
+    {
+      "phong_ban": "Nhóm Vòng tròn số 1",
+      "tong": 130000000.0,
+      "hc": 11,
+      "avg": 11818182.0
+    },
+    {
+      "phong_ban": "Phòng Marketing",
+      "tong": 88091442.308,
+      "hc": 11,
+      "avg": 8008313.0
+    },
+    {
+      "phong_ban": "Phòng Trợ lý",
+      "tong": 79076923.08,
+      "hc": 8,
+      "avg": 9884615.0
+    },
+    {
+      "phong_ban": "Nhóm Vòng tròn số 3",
+      "tong": 73336769.23,
+      "hc": 3,
+      "avg": 24445590.0
+    },
+    {
+      "phong_ban": "Phòng Kế toán",
+      "tong": 72000000.0,
+      "hc": 5,
+      "avg": 14400000.0
+    },
+    {
+      "phong_ban": "Hội Khai Minh",
+      "tong": 66277778.0,
+      "hc": 5,
+      "avg": 13255556.0
+    },
+    {
+      "phong_ban": "Phòng Hành chính - Nhân sự",
+      "tong": 63615384.62,
+      "hc": 6,
+      "avg": 10602564.0
+    },
+    {
+      "phong_ban": "Phòng Công nghệ",
+      "tong": 62333334.0,
+      "hc": 3,
+      "avg": 20777778.0
+    },
+    {
+      "phong_ban": "BKEShop - Viết sách",
+      "tong": 59038461.541999996,
+      "hc": 5,
+      "avg": 11807692.0
+    },
+    {
+      "phong_ban": "Nhóm Vòng tròn số 2",
+      "tong": 30000000.0,
+      "hc": 3,
+      "avg": 10000000.0
+    },
+    {
+      "phong_ban": "BKEShop - Kinh doanh vận hành",
+      "tong": 29232991.231,
+      "hc": 6,
+      "avg": 4872165.0
+    },
+    {
+      "phong_ban": "Game 3 Gốc",
+      "tong": 10000000.0,
+      "hc": 1,
+      "avg": 10000000.0
+    },
+    {
+      "phong_ban": "Phòng Hành chính",
+      "tong": 4923076.923,
+      "hc": 1,
+      "avg": 4923077.0
+    },
+    {
+      "phong_ban": "Phòng Hành chính - Nhân sự (Nhân sự)",
+      "tong": 3100000.0,
+      "hc": 1,
+      "avg": 3100000.0
+    },
+    {
+      "phong_ban": "Ban Tài chính",
+      "tong": 2903760.0,
+      "hc": 2,
+      "avg": 1451880.0
+    }
+  ],
+  "module3_salary_dist_t3_2026": [
+    {
+      "name": "< 5tr",
+      "count": 13
+    },
+    {
+      "name": "5–8tr",
+      "count": 14
+    },
+    {
+      "name": "8–12tr",
+      "count": 20
+    },
+    {
+      "name": "12–16tr",
+      "count": 21
+    },
+    {
+      "name": "16–20tr",
+      "count": 4
+    },
+    {
+      "name": "20–30tr",
+      "count": 10
+    },
+    {
+      "name": "30tr+",
+      "count": 3
+    }
+  ],
+  "module4_checkin_per_person": [
+    {
+      "ten": "2307487-Phạm Thị Hảo",
+      "so_ngay": 29,
+      "phong_ban": "Phòng Tư Vấn 3 Gốc",
+      "ti_le": 100.0
+    },
+    {
+      "ten": "2210169-Nguyễn Trần Phương Hiếu",
+      "so_ngay": 29,
+      "phong_ban": "Phòng Tư Vấn 3 Gốc",
+      "ti_le": 100.0
+    },
+    {
+      "ten": "2307465-Đỗ Ngọc Anh",
+      "so_ngay": 28,
+      "phong_ban": "Phòng Tư Vấn 3 Gốc",
+      "ti_le": 100.0
+    },
+    {
+      "ten": "2011031-Nguyễn Thị Hằng",
+      "so_ngay": 27,
+      "phong_ban": "Phòng Hành chính - Nhân sự",
+      "ti_le": 100.0
+    },
+    {
+      "ten": "2005356-Bùi Thị Lan",
+      "so_ngay": 27,
+      "phong_ban": "BKEShop - Kinh doanh vận hành",
+      "ti_le": 100.0
+    },
+    {
+      "ten": "2107029-Nguyễn Thị Minh Trang",
+      "so_ngay": 27,
+      "phong_ban": "Phòng Tư Vấn 3 Gốc",
+      "ti_le": 100.0
+    },
+    {
+      "ten": "2209149-Lê Thị Hạnh",
+      "so_ngay": 27,
+      "phong_ban": "Phòng Tư Vấn 3 Gốc",
+      "ti_le": 100.0
+    },
+    {
+      "ten": "2403012-Trần Văn Tiến",
+      "so_ngay": 27,
+      "phong_ban": "Phòng Tư Vấn 3 Gốc",
+      "ti_le": 100.0
+    },
+    {
+      "ten": "2306459-Nguyễn Khôi Nguyên",
+      "so_ngay": 27,
+      "phong_ban": "Nhóm Vòng tròn số 3",
+      "ti_le": 100.0
+    },
+    {
+      "ten": "2303435-Trịnh Thế Anh",
+      "so_ngay": 27,
+      "phong_ban": "Phòng Hành chính - Nhân sự",
+      "ti_le": 100.0
+    },
+    {
+      "ten": "2309505-Nguyễn Thị Tuyết Mai",
+      "so_ngay": 26,
+      "phong_ban": "Phòng Tư Vấn 3 Gốc",
+      "ti_le": 100.0
+    },
+    {
+      "ten": "2003001-Nguyễn Anh Tuấn",
+      "so_ngay": 26,
+      "phong_ban": "Phòng Marketing",
+      "ti_le": 100.0
+    },
+    {
+      "ten": "2005006-Văn Thị Thùy Linh",
+      "so_ngay": 26,
+      "phong_ban": "Phòng Marketing",
+      "ti_le": 100.0
+    },
+    {
+      "ten": "2201002-Cao Thị Phương Nghi",
+      "so_ngay": 26,
+      "phong_ban": "BKEShop - Kinh doanh vận hành",
+      "ti_le": 100.0
+    },
+    {
+      "ten": "2209144-Trần Thị Lan Huyền",
+      "so_ngay": 26,
+      "phong_ban": "Nhóm Vòng tròn số 3",
+      "ti_le": 100.0
+    },
+    {
+      "ten": "2601588-Nguyễn Thị Huyền",
+      "so_ngay": 26,
+      "phong_ban": "Phòng Tư Vấn 3 Gốc",
+      "ti_le": 100.0
+    },
+    {
+      "ten": "24111011-Đặng Tiến Thức",
+      "so_ngay": 26,
+      "phong_ban": "Nhóm Vòng tròn số 1",
+      "ti_le": 100.0
+    },
+    {
+      "ten": "2311523-Trương Như Hoàng Lê",
+      "so_ngay": 26,
+      "phong_ban": "Phòng Tư Vấn 3 Gốc",
+      "ti_le": 100.0
+    },
+    {
+      "ten": "2503334-Phạm Thị Bé",
+      "so_ngay": 26,
+      "phong_ban": "Phòng Tư Vấn 3 Gốc",
+      "ti_le": 100.0
+    },
+    {
+      "ten": "24101011-Cao Thế Duy",
+      "so_ngay": 26,
+      "phong_ban": "BKEShop - Kinh doanh vận hành",
+      "ti_le": 100.0
+    },
+    {
+      "ten": "2408102-Trần Thị Ngọc Anh",
+      "so_ngay": 25,
+      "phong_ban": "Phòng Hành chính - Nhân sự",
+      "ti_le": 100.0
+    },
+    {
+      "ten": "2006009-Nguyễn Văn Thắng",
+      "so_ngay": 25,
+      "phong_ban": "Nhóm Vòng tròn số 3",
+      "ti_le": 100.0
+    },
+    {
+      "ten": "2007012-Nguyễn Minh Thông",
+      "so_ngay": 25,
+      "phong_ban": "Nhóm Vòng tròn số 1",
+      "ti_le": 100.0
+    },
+    {
+      "ten": "24101000-Đàm Thị Mai",
+      "so_ngay": 25,
+      "phong_ban": "Nhóm Vòng tròn số 2",
+      "ti_le": 100.0
+    },
+    {
+      "ten": "2204030-Thi Sophi",
+      "so_ngay": 25,
+      "phong_ban": "Nhóm Vòng tròn số 1",
+      "ti_le": 100.0
+    },
+    {
+      "ten": "2303450-Võ Thành Đức",
+      "so_ngay": 25,
+      "phong_ban": "BKEShop - Kinh doanh vận hành",
+      "ti_le": 100.0
+    },
+    {
+      "ten": "2201001-Lê Thị Kim Hằng",
+      "so_ngay": 25,
+      "phong_ban": "Nhóm Vòng tròn số 1",
+      "ti_le": 100.0
+    },
+    {
+      "ten": "2203021-Nguyễn Thị Vân Anh",
+      "so_ngay": 25,
+      "phong_ban": "Phòng Kế toán",
+      "ti_le": 100.0
+    },
+    {
+      "ten": "2603591-Đào Thị Thuỵ",
+      "so_ngay": 25,
+      "phong_ban": "Phòng Kế toán",
+      "ti_le": 100.0
+    },
+    {
+      "ten": "2405023-Bùi Thị Thu Thảo",
+      "so_ngay": 25,
+      "phong_ban": "Phòng Marketing",
+      "ti_le": 100.0
+    },
+    {
+      "ten": "2503323-Lê Tử Thành",
+      "so_ngay": 25,
+      "phong_ban": "Nhóm Vòng tròn số 1",
+      "ti_le": 100.0
+    },
+    {
+      "ten": "2303446-Nguyễn Thị Toàn",
+      "so_ngay": 25,
+      "phong_ban": "Phòng Tư Vấn 3 Gốc",
+      "ti_le": 100.0
+    },
+    {
+      "ten": "2210145-Châu Thành Nhơn",
+      "so_ngay": 25,
+      "phong_ban": "BKEShop - Viết sách",
+      "ti_le": 100.0
+    },
+    {
+      "ten": "2603593-Phạm Hải Huyền",
+      "so_ngay": 24,
+      "phong_ban": "Phòng Marketing",
+      "ti_le": 96.0
+    },
+    {
+      "ten": "1908004-Trần Thị Thu Thảo",
+      "so_ngay": 24,
+      "phong_ban": "BKEShop - Viết sách",
+      "ti_le": 96.0
+    },
+    {
+      "ten": "2303438-Vũ Đình Sơn",
+      "so_ngay": 24,
+      "phong_ban": "Nhóm Vòng tròn số 2",
+      "ti_le": 96.0
+    },
+    {
+      "ten": "2109036-Nguyễn Thu Hiền",
+      "so_ngay": 24,
+      "phong_ban": "Phòng Tư Vấn 3 Gốc",
+      "ti_le": 96.0
+    },
+    {
+      "ten": "2010024-Lê Thị Thu",
+      "so_ngay": 24,
+      "phong_ban": "BKEShop - Kinh doanh vận hành",
+      "ti_le": 96.0
+    },
+    {
+      "ten": "2210121-Phạm Thị Thái Bình",
+      "so_ngay": 24,
+      "phong_ban": "BKEShop - Kinh doanh vận hành",
+      "ti_le": 96.0
+    },
+    {
+      "ten": "2010025-Nguyễn Thành Kiên",
+      "so_ngay": 24,
+      "phong_ban": "Phòng Marketing",
+      "ti_le": 96.0
+    },
+    {
+      "ten": "2603594-Huỳnh Thị Như Thảo",
+      "so_ngay": 24,
+      "phong_ban": "Phòng Tư Vấn 3 Gốc",
+      "ti_le": 96.0
+    },
+    {
+      "ten": "2505552-Âu Thị Hồng Ánh",
+      "so_ngay": 24,
+      "phong_ban": "Hội Khai Minh",
+      "ti_le": 96.0
+    },
+    {
+      "ten": "2504549-Nguyễn Thị Mỹ Duyên",
+      "so_ngay": 24,
+      "phong_ban": "Phòng Marketing",
+      "ti_le": 96.0
+    },
+    {
+      "ten": "2509562-Nguyễn Phúc Đạt",
+      "so_ngay": 24,
+      "phong_ban": "Nhóm Vòng tròn số 1",
+      "ti_le": 96.0
+    },
+    {
+      "ten": "2506555-Nguyễn Thị Thùy Linh",
+      "so_ngay": 24,
+      "phong_ban": "Phòng Kế toán",
+      "ti_le": 96.0
+    },
+    {
+      "ten": "2402007-Nguyễn Thị Thanh Tân",
+      "so_ngay": 24,
+      "phong_ban": "Phòng Kế toán",
+      "ti_le": 96.0
+    },
+    {
+      "ten": "2405021-Nguyễn Duy Hưng",
+      "so_ngay": 24,
+      "phong_ban": "Phòng Trợ lý",
+      "ti_le": 96.0
+    },
+    {
+      "ten": "2503333-Phạm Thị Kim Loan",
+      "so_ngay": 24,
+      "phong_ban": "Phòng Marketing",
+      "ti_le": 96.0
+    },
+    {
+      "ten": "2110039-Đặng Hoàng Thuận",
+      "so_ngay": 24,
+      "phong_ban": "Phòng Marketing",
+      "ti_le": 96.0
+    },
+    {
+      "ten": "2204028-Trần Thanh Lực",
+      "so_ngay": 24,
+      "phong_ban": "Phòng Trợ lý",
+      "ti_le": 96.0
+    },
+    {
+      "ten": "2408101-Nguyễn Thị Hồng Ánh",
+      "so_ngay": 24,
+      "phong_ban": "Phòng Kế toán",
+      "ti_le": 96.0
+    },
+    {
+      "ten": "2504547-Nguyễn Thị Ngọc",
+      "so_ngay": 24,
+      "phong_ban": "Phòng Kế toán",
+      "ti_le": 96.0
+    },
+    {
+      "ten": "2509586-Hồ Kháng Trực",
+      "so_ngay": 23,
+      "phong_ban": "Hội Khai Minh",
+      "ti_le": 92.0
+    },
+    {
+      "ten": "2209150-Trần Tấn Kiệt",
+      "so_ngay": 23,
+      "phong_ban": "BKEShop - Viết sách",
+      "ti_le": 92.0
+    },
+    {
+      "ten": "2203026-Trần Thị Hồng Vân",
+      "so_ngay": 23,
+      "phong_ban": "BKEShop - Viết sách",
+      "ti_le": 92.0
+    },
+    {
+      "ten": "2208136-Cao Văn Bình",
+      "so_ngay": 23,
+      "phong_ban": "Phòng Công nghệ",
+      "ti_le": 92.0
+    },
+    {
+      "ten": "2505553-Huỳnh Thị Tố Như",
+      "so_ngay": 23,
+      "phong_ban": "Hội Khai Minh",
+      "ti_le": 92.0
+    },
+    {
+      "ten": "2504548-Nguyễn Xuân Nguyên Khang",
+      "so_ngay": 23,
+      "phong_ban": "Phòng Marketing",
+      "ti_le": 92.0
+    },
+    {
+      "ten": "2210143-Lê Vũ Quang",
+      "so_ngay": 23,
+      "phong_ban": "BKEShop - Viết sách",
+      "ti_le": 92.0
+    },
+    {
+      "ten": "24121112-Phạm Đức Định",
+      "so_ngay": 23,
+      "phong_ban": "Phòng Trợ lý",
+      "ti_le": 92.0
+    },
+    {
+      "ten": "2203020-Lý Minh Vương",
+      "so_ngay": 23,
+      "phong_ban": "Nhóm Vòng tròn số 1",
+      "ti_le": 92.0
+    },
+    {
+      "ten": "2509565-Phạm Thị Mến",
+      "so_ngay": 23,
+      "phong_ban": "Phòng Trợ lý",
+      "ti_le": 92.0
+    },
+    {
+      "ten": "2010023-Châu Công Thành",
+      "so_ngay": 22,
+      "phong_ban": "Nhóm Vòng tròn số 1",
+      "ti_le": 88.0
+    },
+    {
+      "ten": "2603592-Giang Hằng Hải",
+      "so_ngay": 22,
+      "phong_ban": "Phòng Hành chính - Nhân sự",
+      "ti_le": 88.0
+    },
+    {
+      "ten": "2501402-Nguyễn Thị Liên",
+      "so_ngay": 21,
+      "phong_ban": "Hội Khai Minh",
+      "ti_le": 84.0
+    },
+    {
+      "ten": "2210170-Đào Thị Huyền",
+      "so_ngay": 21,
+      "phong_ban": "Phòng Hành chính - Nhân sự",
+      "ti_le": 84.0
+    },
+    {
+      "ten": "2101003-Nguyễn Thị Hồng Vân",
+      "so_ngay": 15,
+      "phong_ban": "Hội Khai Minh",
+      "ti_le": 60.0
+    },
+    {
+      "ten": "2409982-Ngô Duy Kha",
+      "so_ngay": 15,
+      "phong_ban": "Nhóm Vòng tròn số 1",
+      "ti_le": 60.0
+    },
+    {
+      "ten": "2208147-Phạm Thị Hạnh",
+      "so_ngay": 2,
+      "phong_ban": "Phòng Hành chính - Nhân sự",
+      "ti_le": 8.0
+    },
+    {
+      "ten": "2509566-Hoàng Thị Ninh",
+      "so_ngay": 1,
+      "phong_ban": null,
+      "ti_le": 4.0
+    },
+    {
+      "ten": "2604596-Nguyễn Thị Hoài",
+      "so_ngay": 1,
+      "phong_ban": "Phòng Kinh Doanh",
+      "ti_le": 4.0
+    }
+  ],
+  "module4_by_dept_apr": [
+    {
+      "phong_ban": "Nhóm Vòng tròn số 3",
+      "tong_lan_ck": 78,
+      "so_ngay": 28,
+      "hc": 3,
+      "expected": 75,
+      "ti_le": 104.0
+    },
+    {
+      "phong_ban": "Phòng Hành chính - Nhân sự",
+      "tong_lan_ck": 125,
+      "so_ngay": 29,
+      "hc": 5,
+      "expected": 125,
+      "ti_le": 100.0
+    },
+    {
+      "phong_ban": "Nhóm Vòng tròn số 2",
+      "tong_lan_ck": 49,
+      "so_ngay": 25,
+      "hc": 2,
+      "expected": 50,
+      "ti_le": 98.0
+    },
+    {
+      "phong_ban": "Phòng Kế toán",
+      "tong_lan_ck": 146,
+      "so_ngay": 26,
+      "hc": 6,
+      "expected": 150,
+      "ti_le": 97.3
+    },
+    {
+      "phong_ban": "BKEShop - Viết sách",
+      "tong_lan_ck": 118,
+      "so_ngay": 27,
+      "hc": 5,
+      "expected": 125,
+      "ti_le": 94.4
+    },
+    {
+      "phong_ban": "Phòng Trợ lý",
+      "tong_lan_ck": 94,
+      "so_ngay": 25,
+      "hc": 4,
+      "expected": 100,
+      "ti_le": 94.0
+    },
+    {
+      "phong_ban": "Phòng Tư Vấn 3 Gốc",
+      "tong_lan_ck": 345,
+      "so_ngay": 29,
+      "hc": 15,
+      "expected": 375,
+      "ti_le": 92.0
+    },
+    {
+      "phong_ban": "BKEShop - Kinh doanh vận hành",
+      "tong_lan_ck": 152,
+      "so_ngay": 28,
+      "hc": 7,
+      "expected": 175,
+      "ti_le": 86.9
+    },
+    {
+      "phong_ban": "Hội Khai Minh",
+      "tong_lan_ck": 106,
+      "so_ngay": 26,
+      "hc": 5,
+      "expected": 125,
+      "ti_le": 84.8
+    },
+    {
+      "phong_ban": "Nhóm Vòng tròn số 1",
+      "tong_lan_ck": 210,
+      "so_ngay": 27,
+      "hc": 11,
+      "expected": 275,
+      "ti_le": 76.4
+    },
+    {
+      "phong_ban": "Phòng Công nghệ",
+      "tong_lan_ck": 23,
+      "so_ngay": 23,
+      "hc": 2,
+      "expected": 50,
+      "ti_le": 46.0
+    },
+    {
+      "phong_ban": "Phòng Marketing",
+      "tong_lan_ck": 220,
+      "so_ngay": 28,
+      "hc": 22,
+      "expected": 550,
+      "ti_le": 40.0
+    },
+    {
+      "phong_ban": "Phòng Kinh Doanh",
+      "tong_lan_ck": 1,
+      "so_ngay": 1,
+      "hc": 2,
+      "expected": 50,
+      "ti_le": 2.0
+    }
+  ],
+  "module4_no_checkin": [
+    {
+      "Họ và tên": "Trần Việt Quân",
+      "Phòng ban": "Ban Tài chính",
+      "Bộ phận": "Giáo dục 3 gốc",
+      "Khu vực": ""
+    },
+    {
+      "Họ và tên": "Lê Văn Nga",
+      "Phòng ban": "Phòng Marketing",
+      "Bộ phận": "CTCP Sách Tinh Hoa",
+      "Khu vực": ""
+    },
+    {
+      "Họ và tên": "Nguyễn Thị Ngọc",
+      "Phòng ban": "Phòng Kinh doanh",
+      "Bộ phận": "CTCP Sách Tinh Hoa",
+      "Khu vực": ""
+    },
+    {
+      "Họ và tên": "Nguyễn Thị Hằng",
+      "Phòng ban": "Phòng Marketing",
+      "Bộ phận": "CTCP Sách Tinh Hoa",
+      "Khu vực": ""
+    },
+    {
+      "Họ và tên": "Nguyễn Thị Khuyên",
+      "Phòng ban": "Phòng Marketing",
+      "Bộ phận": "CTCP Sách Tinh Hoa",
+      "Khu vực": ""
+    },
+    {
+      "Họ và tên": "Nguyễn Hoàng Sơn",
+      "Phòng ban": "Phòng Kinh Doanh",
+      "Bộ phận": "CTCP Sách Tinh Hoa",
+      "Khu vực": ""
+    },
+    {
+      "Họ và tên": "Nguyễn Ngọc Việt",
+      "Phòng ban": "Phòng Marketing",
+      "Bộ phận": "CTCP Sách Tinh Hoa",
+      "Khu vực": ""
+    },
+    {
+      "Họ và tên": "Nguyễn Thị Huyền",
+      "Phòng ban": "CTCP DNXH Sống Tử Tế",
+      "Bộ phận": "CTCP DNXH Sống Tử Tế",
+      "Khu vực": ""
+    },
+    {
+      "Họ và tên": "Nguyễn Thị Châu Giang",
+      "Phòng ban": "Phòng Công nghệ",
+      "Bộ phận": "Vận hành",
+      "Khu vực": ""
+    },
+    {
+      "Họ và tên": "Tân Hải Đạt",
+      "Phòng ban": "Nhóm Vòng tròn số 1",
+      "Bộ phận": "Rừng 3 gốc",
+      "Khu vực": ""
+    },
+    {
+      "Họ và tên": "Võ Thụy Thùy Trang",
+      "Phòng ban": "Nhóm Vòng tròn số 1",
+      "Bộ phận": "Rừng 3 gốc",
+      "Khu vực": ""
+    },
+    {
+      "Họ và tên": "Nguyễn Thị Thanh Minh",
+      "Phòng ban": "Phòng Marketing",
+      "Bộ phận": "Giáo dục 3 gốc",
+      "Khu vực": ""
+    },
+    {
+      "Họ và tên": "Mai Thị Như Ảnh",
+      "Phòng ban": "Phòng Tư Vấn 3 Gốc",
+      "Bộ phận": "Giáo dục 3 gốc",
+      "Khu vực": ""
+    },
+    {
+      "Họ và tên": "Nguyễn Hương Ly",
+      "Phòng ban": "Phòng Tư Vấn 3 Gốc",
+      "Bộ phận": "Giáo dục 3 gốc",
+      "Khu vực": ""
+    },
+    {
+      "Họ và tên": "Vũ Thị Hương Giang",
+      "Phòng ban": "Phòng Marketing",
+      "Bộ phận": "CTCP Sách Tinh Hoa",
+      "Khu vực": ""
+    },
+    {
+      "Họ và tên": "Hoàng Thị Hằng",
+      "Phòng ban": "Phòng Kinh doanh",
+      "Bộ phận": "CTCP Sách Tinh Hoa",
+      "Khu vực": ""
+    },
+    {
+      "Họ và tên": "ĐÀO TUẤN NINH",
+      "Phòng ban": "Phòng Marketing",
+      "Bộ phận": "CTCP Sách Tinh Hoa",
+      "Khu vực": ""
+    },
+    {
+      "Họ và tên": "Phan Huyền Ngọc",
+      "Phòng ban": "Phòng Marketing",
+      "Bộ phận": "CTCP Sách Tinh Hoa",
+      "Khu vực": ""
+    },
+    {
+      "Họ và tên": "Vũ Thị Diệu Linh",
+      "Phòng ban": "Phòng Marketing",
+      "Bộ phận": "CTCP Sách Tinh Hoa",
+      "Khu vực": ""
+    },
+    {
+      "Họ và tên": "Lê Thu Thùy",
+      "Phòng ban": "Phòng Kinh doanh",
+      "Bộ phận": "CTCP Sách Tinh Hoa",
+      "Khu vực": ""
+    },
+    {
+      "Họ và tên": "Trần Thị Thu Trang",
+      "Phòng ban": "Phòng Marketing",
+      "Bộ phận": "CTCP Sách Tinh Hoa",
+      "Khu vực": ""
+    },
+    {
+      "Họ và tên": "Nguyễn Thị Hiền",
+      "Phòng ban": "Phòng Kinh doanh",
+      "Bộ phận": "CTCP Sách Tinh Hoa",
+      "Khu vực": ""
+    },
+    {
+      "Họ và tên": "Thiều Thu Hiền",
+      "Phòng ban": "Phòng Kinh doanh",
+      "Bộ phận": "CTCP Sách Tinh Hoa",
+      "Khu vực": ""
+    },
+    {
+      "Họ và tên": "Nguyễn Thanh Tùng",
+      "Phòng ban": "Phòng Marketing",
+      "Bộ phận": "CTCP Sách Tinh Hoa",
+      "Khu vực": ""
+    },
+    {
+      "Họ và tên": "Dương Trần Ngọc Linh",
+      "Phòng ban": "Phòng Marketing",
+      "Bộ phận": "CTCP Sách Tinh Hoa",
+      "Khu vực": ""
+    },
+    {
+      "Họ và tên": "Nguyễn Thị Thu Thảo",
+      "Phòng ban": "Phòng Kinh doanh",
+      "Bộ phận": "CTCP Sách Tinh Hoa",
+      "Khu vực": ""
+    },
+    {
+      "Họ và tên": "Lê Thị Lệ",
+      "Phòng ban": "Phòng Kinh doanh",
+      "Bộ phận": "CTCP Sách Tinh Hoa",
+      "Khu vực": ""
+    },
+    {
+      "Họ và tên": "Võ Thị Ngọc Tâm",
+      "Phòng ban": "Phòng Kinh doanh",
+      "Bộ phận": "CTCP Sách Tinh Hoa",
+      "Khu vực": ""
+    },
+    {
+      "Họ và tên": "Phạm Thị Thu Ngân",
+      "Phòng ban": "Phòng Marketing",
+      "Bộ phận": "CTCP Sách Tinh Hoa",
+      "Khu vực": ""
+    },
+    {
+      "Họ và tên": "Nguyễn Đại Hải",
+      "Phòng ban": null,
+      "Bộ phận": "CTCP DNXH Sống Tử Tế",
+      "Khu vực": ""
+    },
+    {
+      "Họ và tên": "Vũ Thị Tuyết Hằng",
+      "Phòng ban": "BKEShop - Kinh doanh vận hành",
+      "Bộ phận": "BKEShop",
+      "Khu vực": ""
+    }
+  ],
+  "module4_no_checkin_count": 31,
+  "module4_expected_total": 101,
+  "module4_actual_checked": 70,
+  "module4_daily_apr": [
+    {
+      "date": "2026-04-01",
+      "cnt": 68
+    },
+    {
+      "date": "2026-04-02",
+      "cnt": 65
+    },
+    {
+      "date": "2026-04-03",
+      "cnt": 66
+    },
+    {
+      "date": "2026-04-04",
+      "cnt": 66
+    },
+    {
+      "date": "2026-04-05",
+      "cnt": 13
+    },
+    {
+      "date": "2026-04-06",
+      "cnt": 66
+    },
+    {
+      "date": "2026-04-07",
+      "cnt": 67
+    },
+    {
+      "date": "2026-04-08",
+      "cnt": 67
+    },
+    {
+      "date": "2026-04-09",
+      "cnt": 66
+    },
+    {
+      "date": "2026-04-10",
+      "cnt": 66
+    },
+    {
+      "date": "2026-04-11",
+      "cnt": 62
+    },
+    {
+      "date": "2026-04-12",
+      "cnt": 15
+    },
+    {
+      "date": "2026-04-13",
+      "cnt": 66
+    },
+    {
+      "date": "2026-04-14",
+      "cnt": 67
+    },
+    {
+      "date": "2026-04-15",
+      "cnt": 68
+    },
+    {
+      "date": "2026-04-16",
+      "cnt": 67
+    },
+    {
+      "date": "2026-04-17",
+      "cnt": 64
+    },
+    {
+      "date": "2026-04-18",
+      "cnt": 63
+    },
+    {
+      "date": "2026-04-19",
+      "cnt": 17
+    },
+    {
+      "date": "2026-04-20",
+      "cnt": 68
+    },
+    {
+      "date": "2026-04-21",
+      "cnt": 69
+    },
+    {
+      "date": "2026-04-22",
+      "cnt": 67
+    },
+    {
+      "date": "2026-04-23",
+      "cnt": 66
+    },
+    {
+      "date": "2026-04-24",
+      "cnt": 66
+    },
+    {
+      "date": "2026-04-25",
+      "cnt": 63
+    },
+    {
+      "date": "2026-04-26",
+      "cnt": 18
+    },
+    {
+      "date": "2026-04-27",
+      "cnt": 26
+    },
+    {
+      "date": "2026-04-28",
+      "cnt": 63
+    },
+    {
+      "date": "2026-04-29",
+      "cnt": 63
+    }
+  ],
+  "module4_leave_by_type": [
+    {
+      "name": "Nghỉ hưởng lương",
+      "count": 24
+    },
+    {
+      "name": "Nghỉ không lương",
+      "count": 8
+    }
+  ],
+  "module4_leave_by_dept": [
+    {
+      "phong_ban": "Phòng Marketing",
+      "tong_ngay": 12.5
+    },
+    {
+      "phong_ban": "Nhóm Vòng tròn số 1",
+      "tong_ngay": 9.5
+    },
+    {
+      "phong_ban": "Phòng Trợ lý",
+      "tong_ngay": 9.5
+    },
+    {
+      "phong_ban": "Phòng Hành chính - Nhân sự",
+      "tong_ngay": 7.5
+    },
+    {
+      "phong_ban": "BKEShop - Viết sách",
+      "tong_ngay": 5.0
+    },
+    {
+      "phong_ban": "Phòng Kế toán",
+      "tong_ngay": 4.5
+    },
+    {
+      "phong_ban": "Nhóm Vòng tròn số 3",
+      "tong_ngay": 4.0
+    },
+    {
+      "phong_ban": "Phòng Công nghệ",
+      "tong_ngay": 1.0
+    },
+    {
+      "phong_ban": "BKEShop - Kinh doanh vận hành",
+      "tong_ngay": 0.5
+    },
+    {
+      "phong_ban": "Phòng Kinh Doanh",
+      "tong_ngay": 0.5
+    }
+  ],
+  "module4_leave_total_days": 54.5,
+  "module4_leave_total_records": 32,
+  "module5_total_responses": 47,
+  "module5_video": [
+    {
+      "name": "Đã xem 100%",
+      "count": 39
+    },
+    {
+      "name": "Chưa xem trọn vẹn",
+      "count": 8
+    }
+  ],
+  "module5_samples": [
+    {
+      "ten": "Bùi Thị Thu Thảo",
+      "video": "Chưa trọn vẹn",
+      "gia_tri": "- Mang lại những nội dung triết lý sống hướng mọi người đến với tư duy và cách sống tỉnh thức, 3 gốc, bình an và sáng suốt, tự do hơn.\n- Tạo ra những nội dung gần gũi, thấu hiểu, thuyết phục chạm insi...",
+      "nang_cao": "Đào sâu hơn vào insight khách hàng mục tiêu để thấu hiểu khách hàng. \nTạo thêm nhiều nội dung giá trị hơn, sâu sắc hơn, đúng insight hơn để mang đến sự chuyển hóa sâu sắc và tỷ lệ chuyển đổi HV cao hơ...",
+      "muc_tieu": "- Tiếp tục sáng tạo nội dung truyền thông với mục tiêu chung của team gieo hạt là 1 triệu followers cho kênh Fanpage TVQ\n- Đầu tư nhiều hơn vào nội dung truyền thông để tối ưu tỷ lệ chuyển đổi và tiếp..."
+    },
+    {
+      "ten": "Nguyễn Thị Toàn ",
+      "video": "Đã xem 100%",
+      "gia_tri": "Lan toả khoá học của thầy tới nhiều anh chị học viên, nâng đỡ đồng nghiệp và luôn trách nhiệm đến tận cùng công việc đảm nhận",
+      "nang_cao": "Nâng cao kỹ năng sale và công nghệ",
+      "muc_tieu": "Đạt doanh thu 500tr/ 1 tháng"
+    },
+    {
+      "ten": "Đàm Thị Mai",
+      "video": "Đã xem 100%",
+      "gia_tri": "1. Chuyên gia chia sẻ về Thần số học trong lớp Đọc vị Bất kỳ ai và 1 số chương trình cho cộng đồng \n2. Xây dựng lớp Thần số học chuyên sâu (triển khai đc 2 khoá, K3 khai giảng ngày 25/3)\n3. Tìm chuyên...",
+      "nang_cao": "Kaizen lớp học đang phụ trách và phát triển lớp Tử vi",
+      "muc_tieu": "Triển khai lớp Tử vi 3 gốc (kết hợp cùng chuyên gia nhiều kinh nghiệm).\nCần Thầy dành thời gian để đánh giá và góp ý hoàn thiện dự án"
+    },
+    {
+      "ten": "Văn Thị Thuỳ Linh",
+      "video": "Đã xem 100%",
+      "gia_tri": "Truyền thông - Lan toả các dự án",
+      "nang_cao": "Học thêm phần Thiết kế để tối ưu thêm cho bài viết trên các Fanpage",
+      "muc_tieu": "Tiếp tục hướng tới mục tiêu 1 triệu followers\nCác nền tảng có sự đo lường rõ ràng để tạo động lực cho anh em\nHỗ trợ:\n- Học thêm chuyên gia từ bên ngoài\n- Xin thêm góc nhìn định hướng từ chuyên gia"
+    },
+    {
+      "ten": "Đào Thị Thụy",
+      "video": "Đã xem 100%",
+      "gia_tri": "Mình là người tạo ra giá trị cho mình và doanh nghiệp",
+      "nang_cao": "Tìm hiểu quy trình BKE bộ phận kế toán. Cùng mọi người hoàn thiện",
+      "muc_tieu": "Học hỏi, cùng mọi người cải thiện quy trình làm việc. Làm kịp thời số liệu chính xác."
+    },
+    {
+      "ten": "Kim Loan",
+      "video": "Chưa trọn vẹn",
+      "gia_tri": "Tạo ra những video nội dung chất lượng từ chia sẻ của thầy, từ đó lan toả triết lý 3 gốc tới nhiều người, tăng nhận diện cho KOC.",
+      "nang_cao": "Nhìn nhận và đánh giá lại kênh trong 3-5 tháng vừa qua, kaizen điểm còn chưa ổn để tạo ra những video chất lượng hơn",
+      "muc_tieu": "Đạt và đạt cao hơn mục tiêu về lượt view mỗi tháng đặt ra"
+    },
+    {
+      "ten": "Lê Thị Ánh- TTVN",
+      "video": "Đã xem 100%",
+      "gia_tri": "Em đang phụ trách mảng tài chính của TTVN và edit video ngắn",
+      "nang_cao": "Em muốn tập trung vào video ngắn để nâng cao độ tiếp cận học viên, tăng nhận diện cho TTVN",
+      "muc_tieu": "- rèn thân để có sức khỏe sống bình an và cống hiến\n- học chuyên sâu về sức khỏe để tự chữa bệnh cho mình\n- học chuyên sâu về truyền thông và marketing\n- nâng cao độ phủ sóng và nhận diện cho khóa nhà..."
+    },
+    {
+      "ten": "Tuyết Mai",
+      "video": "Đã xem 100%",
+      "gia_tri": "Tư vấn chăm sóc HV",
+      "nang_cao": "Mình đã trải nghiệm và thực hành về sản phẩm BKE, là sản phẩm của sản phẩm. Sắp tới đang rèn thêm tăng thêm chiều sâu chuyên môn bằng việc rèn chia sẻ, Coach cho HV trao thêm giá trị cho họ, từ đó biế...",
+      "muc_tieu": "Mục tiêu là Coach đc cho học viên để giúp họ nhìn ra đc vấn đề, chăm sóc KH VIP có khả năng lan toả rộng rãi hơn, độ sỉ. Mình đã xin học và hành thêm ở lớp khai vấn vào tháng 4. "
+    },
+    {
+      "ten": "Trương Như Hoàng Lê",
+      "video": "Chưa trọn vẹn",
+      "gia_tri": "- Kết nối được nhiều HV đến sản phẩm của công ty, mang lại doanh số cho công ty\n- Trao HV trải nghiệm về hệ sinh thái, từ đó HV có cơ hội lan toả đến nhiều người hơn nữa => lan toả giá trị của BKE đến...",
+      "nang_cao": "- Đề xuất thêm các giải pháp khi có vấn đề phát sinh\n- Bảo đảm những gì là tài sản của công ty không được sử dụng không đúng mục đích\n",
+      "muc_tieu": "- Nâng tầm kiến thức về quản trị hệ thống, quản trị kinh doanh"
+    },
+    {
+      "ten": "Tiến Đúc Kết",
+      "video": "Đã xem 100%",
+      "gia_tri": "Sale, bke shop , trợ lý",
+      "nang_cao": "Tập trung & lên kế hoạch",
+      "muc_tieu": "X2 năng suất \nCần plan và phối hợp vs team"
+    },
+    {
+      "ten": "Nguyễn Thị Thanh Minh ",
+      "video": "Đã xem 100%",
+      "gia_tri": "1. Năng lực\n- Chuyên môn: thiết kế ảnh (6-/10), LDP (7-8/10), kịch bản video (7-8/10)\n- Kiêm nhiệm: vận hành lớp học, tổ chức sự kiện, lập KH truyền thông, kết nối, lan toả\n2. Năng lượng\n- Sẵn sàng hỗ...",
+      "nang_cao": "1. Rèn luyện năng lực tập trung, xử lý theo nhóm việc trong khung giờ để tránh sao nhãng\n2. Ý thức rèn 4 kỹ thật sâu sắc",
+      "muc_tieu": "Tổ chức \n1. Tuyển sinh 100 giáo viên chất lượng hành trình Nhà giáo dục chuyển hoá\n2. Tổ chức lớp tài chính cho ba mẹ gây quỹ thiện nguyện\n3. Vận hành xong lớp 21 ngày có hiệu quả\n———\nCá nhân\nHọc xong..."
+    },
+    {
+      "ten": "Nguyễn Thị Ngọc",
+      "video": "Đã xem 100%",
+      "gia_tri": "Rà soát ghi nhận doanh thu và xuất hóa đơn đúng quy định cho BKE và STT\nGhi nhận chi phí kịp thời và đúng theo quy định\nSắp xếp hồ sơ chúng từ đầy đủ theo quy định, tối ưu chi phí cho BKE và STT",
+      "nang_cao": "Rà soát lại quy trình, rút ngắn các khâu trung gian, để tăng hiệu suất xử lý công việc ghi nhận doanh thu, đối soát công nợ nhà cung cấp, xuất hóa đơn đúng theo quy định.\nTiếp tục học tập nâng cao kiế...",
+      "muc_tieu": "Hoàn thành chứng chỉ Kế toán trưởng trong 3 tháng tới. Tôi sẽ nỗ lực để đạt được mục tiêu nâng cao trình độ và kiến thức của bản thân để áp dụng vào công việc tốt hơn."
+    },
+    {
+      "ten": "Lý Minh Vương",
+      "video": "Chưa trọn vẹn",
+      "gia_tri": "- Đảm bảo và kaizen hệ thống công nghệ tạo trải nghiệm cho học viên tại khóa ck3h\n- Ứng dụng triết lý 3 gốc vào hoạt động cộng đồng tại CK3H, GNH Thái Nguyên => lan tỏa giá trị 3 gốc tới cộng đồng\n- T...",
+      "nang_cao": "- Tìm hiểu và ứng dụng thêm AI vào công việc => tự động hóa, giảm thời gian và chia sẻ lại cho team\n- Liên hệ, liên kết các team cộng đồng VTS1, PSX, HKM tối ưu nguồn lực tổ chức hoạt động thiện nguyệ...",
+      "muc_tieu": "- Nghiên cứu và soạn bài những ứng dụng AI hay (notebooklm, gemini, ....) => đều xuất với Thầy và core team BKE tạo thành khóa học có phí tới cộng đồng\n- Cần core team BKE đồng hành, góp ý chỉnh sửa n..."
+    },
+    {
+      "ten": "Đặng Hoàng Thuận",
+      "video": "Đã xem 100%",
+      "gia_tri": "Tạo ra những sản phẩm có giá trị, phát triển các kênh social, giúp nâng cao uy tín thương hiệu của Thầy và BKE, lan toả đến nhiều người xem.",
+      "nang_cao": "Liên tục tải tiến cấu trúc video, sản phẩm truyền thông để video tiếp cận tốt hơn, tối ưu và cập nhật chính sách các nền tảng, cập nhật xu hướng xã hội.",
+      "muc_tieu": "Mục tiêu\n1. Kênh YT TVQ được đề xuất trở lại, đăng đều ổn định là kênh để tăng niềm tin của người xem đến Thầy và BKE\n2. Tiếp cận đa kênh để có cơ hội thử và kaizen, cập liên tục sản phẩm đăng trên cá..."
+    },
+    {
+      "ten": "Tuấn NA",
+      "video": "Đã xem 100%",
+      "gia_tri": "- Cùng xử lý các nút thắt, điểm nóng, việc khó Cty đang gặp\n- Phối hợp với các đối tác triển khai công việc từ định hướng AQ\n- Cùng xây dựng mô hình tổ chức xanh ngọc (khó cũng phải làm) theo định hướ...",
+      "nang_cao": "Thiết lập các chỉ số để đo lường công việc các bộ phận, từ đó có dữ liệu kaizen.\nCùng học tập, nâng cấp bản thân với ae\nSắp xếp lại nhân sự, tinh nhuệ đội ngũ",
+      "muc_tieu": "1. Bke có lời: Ưu tiên trọng số cho các dự án/nhân sự trực tiếp đóng góp Dthu\n2. Xây dựng bộ quy trình xanh ngọc: Hạnh phúc - Hiệu quả - Ý nghĩa\n3. Đào sâu thêm mảng Coach dạy con (AQ định hướng)"
+    }
+  ],
+  "module5_kw_giatri": [
+    {
+      "kw": "ai",
+      "count": 27
+    },
+    {
+      "kw": "cộng đồng",
+      "count": 20
+    },
+    {
+      "kw": "3 gốc",
+      "count": 14
+    },
+    {
+      "kw": "học viên",
+      "count": 13
+    },
+    {
+      "kw": "hỗ trợ",
+      "count": 13
+    },
+    {
+      "kw": "thầy",
+      "count": 11
+    },
+    {
+      "kw": "doanh thu",
+      "count": 10
+    },
+    {
+      "kw": "kế toán",
+      "count": 7
+    },
+    {
+      "kw": "lan tỏa",
+      "count": 6
+    },
+    {
+      "kw": "sản phẩm",
+      "count": 6
+    },
+    {
+      "kw": "đào tạo",
+      "count": 6
+    },
+    {
+      "kw": "kaizen",
+      "count": 6
+    },
+    {
+      "kw": "kinh doanh",
+      "count": 4
+    },
+    {
+      "kw": "nhân sự",
+      "count": 4
+    },
+    {
+      "kw": "tử tế",
+      "count": 4
+    }
+  ],
+  "module5_kw_nangcao": [
+    {
+      "kw": "ai",
+      "count": 30
+    },
+    {
+      "kw": "kaizen",
+      "count": 11
+    },
+    {
+      "kw": "tập trung",
+      "count": 10
+    },
+    {
+      "kw": "sản phẩm",
+      "count": 7
+    },
+    {
+      "kw": "hỗ trợ",
+      "count": 5
+    },
+    {
+      "kw": "học viên",
+      "count": 4
+    },
+    {
+      "kw": "cộng đồng",
+      "count": 4
+    },
+    {
+      "kw": "kỹ năng",
+      "count": 4
+    },
+    {
+      "kw": "học tập",
+      "count": 4
+    },
+    {
+      "kw": "kế toán",
+      "count": 3
+    },
+    {
+      "kw": "đào tạo",
+      "count": 3
+    },
+    {
+      "kw": "3 gốc",
+      "count": 3
+    },
+    {
+      "kw": "lan tỏa",
+      "count": 2
+    },
+    {
+      "kw": "truyền thông",
+      "count": 2
+    },
+    {
+      "kw": "sales",
+      "count": 2
+    }
+  ],
+  "_meta": {
+    "generated_at": "2026-05-04T22:37:03.941308",
+    "today": "2026-05-04",
+    "data_period": "tới 05/2026"
+  }
+}</script>
+
+<script id="app-script" type="text/plain">
+// Guard already done by bootstrap; just init DATA & React
+const DATA = JSON.parse(document.getElementById('hr-data').textContent);
+const { useState, useMemo } = React;
+const {
+  BarChart, Bar, LineChart, Line, AreaChart, Area, PieChart, Pie, Cell,
+  XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, ReferenceLine,
+  ComposedChart, RadialBarChart, RadialBar
+} = Recharts;
+
+// ============= CONSTANTS =============
+const PALETTE = {
+  amber: '#d97706', gold: '#facc15', clay: '#a16207', stone: '#78716c',
+  good: '#84cc16', bad: '#dc2626', warn: '#ea580c', info: '#0891b2',
+  rose: '#e11d48', plum: '#9333ea', teal: '#0d9488',
+};
+const CHART_COLORS = ['#d97706', '#facc15', '#0891b2', '#84cc16', '#9333ea', '#e11d48', '#0d9488', '#a16207'];
+
+const fmt = (n) => new Intl.NumberFormat('vi-VN').format(Math.round(n||0));
+const fmtVND = (n) => {
+  if (!n) return '0 ₫';
+  if (n >= 1e9) return (n/1e9).toFixed(2) + ' tỷ';
+  if (n >= 1e6) return (n/1e6).toFixed(1) + ' tr';
+  return fmt(n) + ' ₫';
+};
+const pct = (n) => (n||0).toFixed(1) + '%';
+
+// ============= TOOLTIP =============
+const ChartTooltip = ({ active, payload, label, formatter, suffix }) => {
+  if (!active || !payload || !payload.length) return null;
+  return (
+    <div className="card-elev px-3 py-2 text-xs" style={{borderColor: 'var(--accent)'}}>
+      <div className="micro mb-1" style={{color: 'var(--ink-2)'}}>{label}</div>
+      {payload.map((p, i) => (
+        <div key={i} className="flex items-center gap-2">
+          <span className="w-2 h-2 rounded-full" style={{background: p.color || p.fill}}></span>
+          <span style={{color: 'var(--ink-2)'}}>{p.name}:</span>
+          <span className="font-mono" style={{color: 'var(--ink)'}}>
+            {formatter ? formatter(p.value) : fmt(p.value)}{suffix||''}
+          </span>
+        </div>
+      ))}
+    </div>
+  );
+};
+
+// ============= INSIGHT CARD =============
+const InsightCard = ({ items, title = "AI Insight & Recommendations" }) => (
+  <div className="insight-card p-6 mt-6 fade-up">
+    <div className="flex items-center gap-3 mb-4">
+      <div className="w-7 h-7 rounded flex items-center justify-center" style={{background: 'var(--accent)', color: '#0c0a09'}}>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V18h8v-3.3A7 7 0 0 0 12 2z"/></svg>
+      </div>
+      <div>
+        <div className="micro" style={{color: 'var(--accent-2)'}}>Insights</div>
+        <h3 className="font-display text-xl font-semibold">{title}</h3>
+      </div>
+    </div>
+    <div className="space-y-4">
+      {items.map((it, i) => (
+        <div key={i} className="flex gap-4 p-4 rounded" style={{background: 'rgba(12,10,9,0.5)', borderLeft: `2px solid ${it.color || PALETTE.amber}`}}>
+          <div className="font-mono text-xs pt-0.5" style={{color: it.color || PALETTE.amber}}>{String(i+1).padStart(2,'0')}</div>
+          <div className="flex-1">
+            <div className="font-display font-semibold text-base mb-1" style={{color: 'var(--ink)'}}>
+              <span className="micro mr-2 px-1.5 py-0.5 rounded" style={{background: 'rgba(217,119,6,0.15)', color: it.color || PALETTE.amber}}>{it.tag}</span>
+              {it.title}
+            </div>
+            <p className="text-sm leading-relaxed" style={{color: 'var(--ink-2)'}}>{it.detail}</p>
+            {it.action && <p className="text-sm mt-2 font-medium flex items-start gap-2" style={{color: 'var(--accent-2)'}}>
+              <span style={{color: 'var(--accent-2)'}}>→</span> <span>{it.action}</span>
+            </p>}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+);
+
+// ============= STAT CARD =============
+const Stat = ({ label, value, sub, accent, big }) => (
+  <div className="card p-5 fade-up">
+    <div className="micro mb-2" style={{color: accent || 'var(--muted)'}}>{label}</div>
+    <div className={`num ${big ? 'text-5xl' : 'text-3xl'} leading-none`} style={{color: 'var(--ink)'}}>{value}</div>
+    {sub && <div className="text-xs mt-2" style={{color: 'var(--muted)'}}>{sub}</div>}
+  </div>
+);
+
+// ============= MODULE 1: CƠ CẤU =============
+const Module1 = () => {
+  const o = DATA.module1_overview;
+  const ov = [
+    { name: 'Chính thức', v: o.official, c: PALETTE.good },
+    { name: 'Thử việc/CTV', v: o.probation, c: PALETTE.gold },
+  ];
+  const insights = [
+    {
+      tag: 'CƠ CẤU',
+      title: `Tổng nhân sự đang làm việc: ${o.active} người, trong đó ${o.official} chính thức (${pct(o.official/o.active*100)})`,
+      detail: `Tỷ lệ thử việc/CTV chiếm ${pct(o.probation/o.active*100)} — khá cao so với mức trung bình ngành (15–20%). Phản ánh chính sách tuyển CTV linh hoạt, nhưng cũng tiềm ẩn rủi ro về cam kết dài hạn và tốc độ trưởng thành nhân sự.`,
+      action: `Rà soát lộ trình chuyển đổi từ CTV → chính thức cho ${o.probation} NS thử việc/CTV. Đặt KPI rõ ràng cho 3–6 tháng tới.`,
+      color: PALETTE.warn,
+    },
+    {
+      tag: 'PHÂN BỔ',
+      title: `Phòng Marketing (${DATA.module1_by_phong_ban.find(p=>p.name==='Phòng Marketing')?.count||0} NS) và Phòng Tư Vấn 3 Gốc (${DATA.module1_by_phong_ban.find(p=>p.name==='Phòng Tư Vấn 3 Gốc')?.count||0} NS) là 2 đầu tàu nhân sự`,
+      detail: `2 phòng này chiếm ~${(((DATA.module1_by_phong_ban.find(p=>p.name==='Phòng Marketing')?.count||0)+(DATA.module1_by_phong_ban.find(p=>p.name==='Phòng Tư Vấn 3 Gốc')?.count||0))/o.active*100).toFixed(0)}% nhân lực, đúng định hướng kinh doanh giáo dục. Tuy nhiên Phòng Công nghệ chỉ có ${DATA.module1_by_phong_ban.find(p=>p.name==='Phòng Công nghệ')?.count||0} NS — có thể là điểm nghẽn nếu công ty mở rộng nền tảng số.`,
+      action: 'Cân nhắc tăng cường tuyển dụng Phòng Công nghệ nếu có kế hoạch phát triển sản phẩm số/AI hỗ trợ vận hành.',
+      color: PALETTE.info,
+    },
+    {
+      tag: 'GIỚI TÍNH',
+      title: `Tỷ lệ nữ chiếm ${pct((DATA.module1_by_gioi_tinh.find(g=>g.name==='Nữ')?.count||0)/o.active*100)} đội hình`,
+      detail: 'Cơ cấu nghiêng nữ rõ rệt — phù hợp với đặc thù ngành giáo dục và đào tạo, nhưng cần xem xét chính sách thai sản và lộ trình thay thế khi nhân sự chính nghỉ chế độ.',
+      action: 'Xây dựng SOP backup cho các vị trí trọng yếu do nữ đảm nhiệm; chuẩn bị quỹ lương dự phòng cho thai sản.',
+      color: PALETTE.plum,
+    },
+    {
+      tag: 'HÌNH THỨC',
+      title: 'Online + 50-50 chiếm ưu thế trong cơ cấu làm việc',
+      detail: `Online ${DATA.module1_by_hinh_thuc.find(h=>h.name==='Online')?.count||0} + 50-50 ${DATA.module1_by_hinh_thuc.find(h=>h.name==='50-50')?.count||0} = ${(DATA.module1_by_hinh_thuc.find(h=>h.name==='Online')?.count||0)+(DATA.module1_by_hinh_thuc.find(h=>h.name==='50-50')?.count||0)} người làm việc remote/hybrid. Cần hệ thống quản lý kết quả thay vì quản lý giờ công.`,
+      action: 'Triển khai OKR/KR theo team thay vì check-in giờ; đầu tư vào công cụ collaboration (đã có MyXteam — cần training & enforce).',
+      color: PALETTE.teal,
+    },
+  ];
+
+  return (
+    <div>
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+        <Stat label="Tổng đang làm việc" value={fmt(o.active)} sub={`${o.official} chính thức + ${o.probation} TV/CTV`} accent={PALETTE.amber} big />
+        <Stat label="Tổng đã từng có" value={fmt(o.total)} sub={`${o.left} đã nghỉ trong lịch sử`} />
+        <Stat label="Số bộ phận" value={DATA.module1_by_bo_phan.length} sub="cấp công ty/đơn vị" />
+        <Stat label="Số phòng ban" value={DATA.module1_by_phong_ban.length} sub="đang vận hành" />
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-4">
+        <div className="card p-5">
+          <div className="micro mb-3">Theo bộ phận / đơn vị</div>
+          <ResponsiveContainer width="100%" height={280}>
+            <BarChart data={DATA.module1_by_bo_phan} layout="vertical" margin={{left: 10, right: 30}}>
+              <XAxis type="number" stroke="#78716c" fontSize={11} />
+              <YAxis dataKey="name" type="category" stroke="#78716c" fontSize={11} width={140} />
+              <Tooltip content={<ChartTooltip />} />
+              <Bar dataKey="count" fill={PALETTE.amber} radius={[0,4,4,0]}>
+                {DATA.module1_by_bo_phan.map((_, i) => <Cell key={i} fill={CHART_COLORS[i % CHART_COLORS.length]} />)}
+              </Bar>
+            </BarChart>
+          </ResponsiveContainer>
+        </div>
+
+        <div className="card p-5">
+          <div className="micro mb-3">Theo cấp bậc</div>
+          <ResponsiveContainer width="100%" height={280}>
+            <BarChart data={DATA.module1_by_cap_bac} margin={{left: 10, right: 10}}>
+              <XAxis dataKey="name" stroke="#78716c" fontSize={11} />
+              <YAxis stroke="#78716c" fontSize={11} />
+              <Tooltip content={<ChartTooltip />} />
+              <Bar dataKey="count" fill={PALETTE.gold} radius={[4,4,0,0]} />
+            </BarChart>
+          </ResponsiveContainer>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+        <div className="card p-5">
+          <div className="micro mb-3">Giới tính</div>
+          <ResponsiveContainer width="100%" height={200}>
+            <PieChart>
+              <Pie data={DATA.module1_by_gioi_tinh} dataKey="count" nameKey="name" outerRadius={70} innerRadius={40}>
+                {DATA.module1_by_gioi_tinh.map((_, i) => <Cell key={i} fill={[PALETTE.plum, PALETTE.info, PALETTE.stone][i]} />)}
+              </Pie>
+              <Tooltip content={<ChartTooltip />} />
+              <Legend wrapperStyle={{fontSize: 11, color: '#d6d3d1'}} />
+            </PieChart>
+          </ResponsiveContainer>
+        </div>
+        <div className="card p-5">
+          <div className="micro mb-3">Hình thức làm việc</div>
+          <ResponsiveContainer width="100%" height={200}>
+            <PieChart>
+              <Pie data={DATA.module1_by_hinh_thuc} dataKey="count" nameKey="name" outerRadius={70} innerRadius={40}>
+                {DATA.module1_by_hinh_thuc.map((_, i) => <Cell key={i} fill={CHART_COLORS[i % CHART_COLORS.length]} />)}
+              </Pie>
+              <Tooltip content={<ChartTooltip />} />
+              <Legend wrapperStyle={{fontSize: 11, color: '#d6d3d1'}} />
+            </PieChart>
+          </ResponsiveContainer>
+        </div>
+        <div className="card p-5">
+          <div className="micro mb-3">Thâm niên</div>
+          <ResponsiveContainer width="100%" height={200}>
+            <BarChart data={DATA.module1_by_tenure}>
+              <XAxis dataKey="name" stroke="#78716c" fontSize={10} />
+              <YAxis stroke="#78716c" fontSize={11} />
+              <Tooltip content={<ChartTooltip />} />
+              <Bar dataKey="count" fill={PALETTE.teal} radius={[4,4,0,0]} />
+            </BarChart>
+          </ResponsiveContainer>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-4">
+        <div className="card p-5">
+          <div className="micro mb-3">Loại HĐLĐ (đang làm việc)</div>
+          <ResponsiveContainer width="100%" height={250}>
+            <BarChart data={DATA.module1_by_hdld} layout="vertical">
+              <XAxis type="number" stroke="#78716c" fontSize={11} />
+              <YAxis dataKey="name" type="category" stroke="#78716c" fontSize={11} width={170} />
+              <Tooltip content={<ChartTooltip />} />
+              <Bar dataKey="count" fill={PALETTE.amber} radius={[0,4,4,0]} />
+            </BarChart>
+          </ResponsiveContainer>
+        </div>
+        <div className="card p-5">
+          <div className="micro mb-3">Phân bổ độ tuổi</div>
+          <ResponsiveContainer width="100%" height={250}>
+            <BarChart data={DATA.module1_by_age}>
+              <XAxis dataKey="name" stroke="#78716c" fontSize={11} />
+              <YAxis stroke="#78716c" fontSize={11} />
+              <Tooltip content={<ChartTooltip />} />
+              <Bar dataKey="count" fill={PALETTE.gold} radius={[4,4,0,0]} />
+            </BarChart>
+          </ResponsiveContainer>
+        </div>
+      </div>
+
+      <div className="card p-5 mb-4">
+        <div className="micro mb-3">Top phòng ban (đang làm việc)</div>
+        <div className="overflow-x-auto">
+          <table className="data-tbl">
+            <thead><tr><th>Phòng ban</th><th className="text-right">Số NS</th><th className="text-right">Tỷ lệ</th></tr></thead>
+            <tbody>
+              {DATA.module1_by_phong_ban.slice(0, 10).map((r, i) => (
+                <tr key={i}>
+                  <td>{r.name}</td>
+                  <td className="text-right font-mono">{r.count}</td>
+                  <td className="text-right font-mono" style={{color: 'var(--accent-2)'}}>{pct(r.count/o.active*100)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <InsightCard items={insights} />
+    </div>
+  );
+};
+
+// ============= MODULE 2: BIẾN ĐỘNG =============
+const Module2 = () => {
+  const monthly = DATA.module2_monthly;
+  const recent = monthly.slice(-12);
+  const total_nghi_2025 = monthly.filter(m => m.month.startsWith('2025')).reduce((s, m) => s + m.nghi, 0);
+  const total_nghi_2026 = monthly.filter(m => m.month.startsWith('2026')).reduce((s, m) => s + m.nghi, 0);
+  const total_vao_2025 = monthly.filter(m => m.month.startsWith('2025')).reduce((s, m) => s + m.vao, 0);
+  const total_vao_2026 = monthly.filter(m => m.month.startsWith('2026')).reduce((s, m) => s + m.vao, 0);
+
+  const insights = [
+    {
+      tag: 'TURNOVER',
+      title: `Năm 2025 có ${total_nghi_2025} NS nghỉ việc, 2026 (Q1) có ${total_nghi_2026} NS nghỉ`,
+      detail: `Tốc độ Q1/2026 (~${(total_nghi_2026/4).toFixed(1)} NS/tháng) so với 2025 (~${(total_nghi_2025/12).toFixed(1)} NS/tháng) ${total_nghi_2026/4 > total_nghi_2025/12 ? 'có xu hướng tăng — cần lưu ý' : 'giảm — tích cực'}. Cùng kỳ tuyển vào: 2025 = ${total_vao_2025} NS, 2026 (Q1) = ${total_vao_2026} NS.`,
+      action: total_vao_2026 < total_nghi_2026 ? `Tuyển ròng âm trong Q1/2026 (${total_vao_2026 - total_nghi_2026} NS) — cần đẩy mạnh tuyển dụng để bù headcount.` : `Tuyển ròng dương Q1/2026 — duy trì pace nhưng kiểm soát chất lượng tuyển.`,
+      color: total_vao_2026 < total_nghi_2026 ? PALETTE.bad : PALETTE.good,
+    },
+    {
+      tag: 'HỢP ĐỒNG',
+      title: `${DATA.module2_expiring_count} hợp đồng sẽ hết hạn trong 6 tháng tới`,
+      detail: `Cần xử lý gia hạn/đánh giá tái ký. Đặc biệt lưu ý ${DATA.module2_expired_active_count} hợp đồng đã quá hạn nhưng nhân sự vẫn đang làm việc — đây là rủi ro pháp lý.`,
+      action: 'Lên lịch review HĐ trước hạn 30 ngày. Tổ chức buổi đánh giá hiệu quả + thương lượng lương trước khi tái ký.',
+      color: PALETTE.warn,
+    },
+    {
+      tag: 'LÝ DO',
+      title: `${DATA.module2_no_reason}/${DATA.module1_overview.left} hồ sơ nghỉ KHÔNG ghi lý do (${pct(DATA.module2_no_reason/DATA.module1_overview.left*100)})`,
+      detail: 'Tỷ lệ thiếu thông tin lý do nghỉ rất cao → mất khả năng phân tích root cause để cải thiện retention. Trong số có ghi, "Cắt BHXH TTVN", "Theo nguyện vọng cá nhân" và "Chuyển sang STT" là 3 nhóm lớn.',
+      action: 'Bắt buộc HCNS phỏng vấn exit interview cho mọi case nghỉ; chuẩn hóa form ghi lý do thành các nhóm để phân tích sau này.',
+      color: PALETTE.bad,
+    },
+    {
+      tag: 'TURNOVER BP',
+      title: 'Bộ phận Vận hành dẫn đầu về số NS đã nghỉ trong các đơn vị có data đầy đủ',
+      detail: `${DATA.module2_turnover_by_dept[0]?.bo_phan} có ${DATA.module2_turnover_by_dept[0]?.so_nghi} NS đã nghỉ vs ${DATA.module2_turnover_by_dept[0]?.hien_co} đang làm. Có thể do nhóm này có nhiều vị trí cấp thấp/biến động cao.`,
+      action: 'Khảo sát mức độ hài lòng và lộ trình thăng tiến của Vận hành. Xem xét điều chỉnh chế độ phù hợp.',
+      color: PALETTE.warn,
+    },
+  ];
+
+  return (
+    <div>
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+        <Stat label="Đã nghỉ 2025" value={total_nghi_2025} sub="trong 12 tháng" accent={PALETTE.bad} />
+        <Stat label="Đã nghỉ Q1/2026" value={total_nghi_2026} sub="trong 4 tháng đầu" accent={PALETTE.warn} />
+        <Stat label="Tuyển vào 2025" value={total_vao_2025} sub="" accent={PALETTE.good} />
+        <Stat label="HĐ sắp hết hạn" value={DATA.module2_expiring_count} sub="trong 6 tháng tới" accent={PALETTE.gold} />
+      </div>
+
+      <div className="card p-5 mb-4">
+        <div className="micro mb-3">Biến động nhân sự theo tháng (T9/2024 → T4/2026)</div>
+        <ResponsiveContainer width="100%" height={300}>
+          <ComposedChart data={monthly}>
+            <CartesianGrid strokeDasharray="3 3" stroke="#292524" />
+            <XAxis dataKey="month" stroke="#78716c" fontSize={11} />
+            <YAxis stroke="#78716c" fontSize={11} />
+            <Tooltip content={<ChartTooltip />} />
+            <Legend wrapperStyle={{fontSize: 11}} />
+            <Bar dataKey="vao" fill={PALETTE.good} name="Tuyển vào" radius={[3,3,0,0]} />
+            <Bar dataKey="nghi" fill={PALETTE.bad} name="Đã nghỉ" radius={[3,3,0,0]} />
+            <Line type="monotone" dataKey="net" stroke={PALETTE.gold} strokeWidth={2} name="Net (vào - nghỉ)" dot={{r:3}} />
+            <ReferenceLine y={0} stroke="#78716c" strokeDasharray="3 3" />
+          </ComposedChart>
+        </ResponsiveContainer>
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-4">
+        <div className="card p-5">
+          <div className="micro mb-3">Turnover theo bộ phận (lịch sử)</div>
+          <ResponsiveContainer width="100%" height={300}>
+            <BarChart data={DATA.module2_turnover_by_dept} layout="vertical">
+              <XAxis type="number" stroke="#78716c" fontSize={11} />
+              <YAxis dataKey="bo_phan" type="category" stroke="#78716c" fontSize={11} width={140} />
+              <Tooltip content={<ChartTooltip />} />
+              <Legend wrapperStyle={{fontSize: 11}} />
+              <Bar dataKey="hien_co" stackId="a" fill={PALETTE.good} name="Hiện còn" />
+              <Bar dataKey="so_nghi" stackId="a" fill={PALETTE.bad} name="Đã nghỉ" />
+            </BarChart>
+          </ResponsiveContainer>
+        </div>
+
+        <div className="card p-5">
+          <div className="micro mb-3">Top lý do nghỉ việc</div>
+          <div className="text-xs mb-3" style={{color: 'var(--muted)'}}>
+            <span style={{color: PALETTE.bad}}>{DATA.module2_no_reason}</span> hồ sơ không có lý do (~{pct(DATA.module2_no_reason/DATA.module1_overview.left*100)})
+          </div>
+          <ResponsiveContainer width="100%" height={260}>
+            <BarChart data={DATA.module2_reasons} layout="vertical">
+              <XAxis type="number" stroke="#78716c" fontSize={11} />
+              <YAxis dataKey="reason" type="category" stroke="#78716c" fontSize={11} width={170} />
+              <Tooltip content={<ChartTooltip />} />
+              <Bar dataKey="count" fill={PALETTE.warn} radius={[0,4,4,0]} />
+            </BarChart>
+          </ResponsiveContainer>
+        </div>
+      </div>
+
+      <div className="card p-5 mb-4">
+        <div className="micro mb-3">Hợp đồng sắp hết hạn (cần xử lý gia hạn)</div>
+        <div className="overflow-x-auto" style={{maxHeight: 360}}>
+          <table className="data-tbl">
+            <thead><tr><th>Nhân viên</th><th>Phòng ban</th><th>Loại HĐ</th><th className="text-right">Hết hạn</th><th className="text-right">Còn lại</th></tr></thead>
+            <tbody>
+              {DATA.module2_expiring_contracts.map((r, i) => (
+                <tr key={i}>
+                  <td className="font-medium">{r.ten}</td>
+                  <td style={{color: 'var(--ink-2)'}}>{r.phong_ban}</td>
+                  <td className="text-xs" style={{color: 'var(--muted)'}}>{r.loai_hd}</td>
+                  <td className="text-right font-mono text-xs">{r.toi_ngay}</td>
+                  <td className="text-right font-mono">
+                    <span className="px-2 py-0.5 rounded" style={{
+                      background: r.days_left < 30 ? 'rgba(220,38,38,0.15)' : r.days_left < 90 ? 'rgba(234,88,12,0.15)' : 'rgba(217,119,6,0.1)',
+                      color: r.days_left < 30 ? PALETTE.bad : r.days_left < 90 ? PALETTE.warn : PALETTE.amber,
+                    }}>{r.days_left}d</span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <InsightCard items={insights} />
+    </div>
+  );
+};
+
+// ============= MODULE 3: QUỸ LƯƠNG =============
+const Module3 = () => {
+  const monthly = DATA.module3_monthly;
+  const t1_25 = monthly.find(m=>m.month==='2025-01')?.tong || 0;
+  const t12_25 = monthly.find(m=>m.month==='2025-12')?.tong || 0;
+  const t3_26 = monthly.find(m=>m.month==='2026-03')?.tong || 0;
+  const change_2025 = ((t12_25 - t1_25) / t1_25 * 100);
+  const recovery = ((t3_26 - t12_25) / t12_25 * 100);
+
+  const top5_dept = DATA.module3_by_dept_t3_2026.slice(0, 5);
+  const avg_t3 = monthly.find(m=>m.month==='2026-03')?.avg || 0;
+
+  const insights = [
+    {
+      tag: 'XU HƯỚNG',
+      title: `Quỹ lương 2025 giảm ${Math.abs(change_2025).toFixed(1)}% từ T1 (${fmtVND(t1_25)}) đến T12 (${fmtVND(t12_25)})`,
+      detail: `Đây là tín hiệu của giai đoạn cắt giảm/tinh gọn nhân sự — đồng nhất với xu hướng turnover cao trong năm 2025. Tuy nhiên đã có dấu hiệu phục hồi: T3/2026 đạt ${fmtVND(t3_26)} (${recovery > 0 ? '+' : ''}${recovery.toFixed(1)}% so với T12/2025).`,
+      action: 'Lập kế hoạch ngân sách quỹ lương 6–12 tháng tới rõ ràng. Nếu đang trong giai đoạn tái cấu trúc, đảm bảo quỹ dự phòng đủ chi cho các trường hợp tăng đột biến.',
+      color: PALETTE.warn,
+    },
+    {
+      tag: 'CHI PHÍ',
+      title: `Thu nhập trung bình T3/2026: ${fmtVND(avg_t3)}/người/tháng`,
+      detail: `Đây là mức trung bình ngành cho ngành giáo dục/đào tạo Việt Nam (8–14tr). Tuy nhiên có sự phân hóa lớn giữa các bộ phận — top phòng có thu nhập cao là ${top5_dept[0]?.phong_ban} (${fmtVND(top5_dept[0]?.avg||0)}/người).`,
+      action: 'Xem lại quy chế lương — đảm bảo công bằng giữa các bộ phận có công việc tương đương. Nếu có gap quá lớn, cần communication minh bạch lý do.',
+      color: PALETTE.info,
+    },
+    {
+      tag: 'CƠ CẤU',
+      title: 'Phân bổ thu nhập T3/2026 tập trung ở khoảng 8–16 triệu',
+      detail: `${(DATA.module3_salary_dist_t3_2026.find(d=>d.name==='8–12tr')?.count||0) + (DATA.module3_salary_dist_t3_2026.find(d=>d.name==='12–16tr')?.count||0)} NS (~${pct(((DATA.module3_salary_dist_t3_2026.find(d=>d.name==='8–12tr')?.count||0) + (DATA.module3_salary_dist_t3_2026.find(d=>d.name==='12–16tr')?.count||0))/DATA.module3_salary_dist_t3_2026.reduce((s,x)=>s+x.count,0)*100)}) nằm trong khoảng này. Nhóm < 5tr (${DATA.module3_salary_dist_t3_2026.find(d=>d.name==='< 5tr')?.count||0} NS) có thể là CTV part-time hoặc thử việc — xác minh để loại trừ rủi ro lương dưới mức tối thiểu vùng.`,
+      action: `Kiểm tra ${DATA.module3_salary_dist_t3_2026.find(d=>d.name==='< 5tr')?.count||0} NS có thu nhập < 5tr xem có vi phạm mức lương tối thiểu vùng (HCM: 4,96tr; HN: 4,96tr — vùng I).`,
+      color: PALETTE.amber,
+    },
+    {
+      tag: 'HEADCOUNT',
+      title: `Số NS trên bảng lương T3/2026 (${monthly.find(m=>m.month==='2026-03')?.hc} người) khớp tương đối với HR active (${DATA.module1_overview.active})`,
+      detail: `Chênh lệch ${Math.abs(monthly.find(m=>m.month==='2026-03')?.hc - DATA.module1_overview.active)} NS có thể do CTV không nhận lương cố định, hoặc nhân sự kiêm nhiệm. Đối chiếu để đảm bảo không sót.`,
+      action: 'Quy trình đối soát chéo HR ↔ Kế toán hàng tháng để tránh bỏ sót/ghi trùng.',
+      color: PALETTE.teal,
+    },
+  ];
+
+  return (
+    <div>
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+        <Stat label="Quỹ lương T3/2026" value={fmtVND(t3_26)} sub={`${monthly.find(m=>m.month==='2026-03')?.hc} NS trên bảng`} accent={PALETTE.amber} big />
+        <Stat label="Thu nhập TB" value={fmtVND(avg_t3)} sub="T3/2026 / người" accent={PALETTE.gold} />
+        <Stat label="Δ T1→T12 2025" value={`${change_2025>=0?'+':''}${change_2025.toFixed(1)}%`} sub="biến động quỹ lương" accent={change_2025 < 0 ? PALETTE.bad : PALETTE.good} />
+        <Stat label="Δ T12/25 → T3/26" value={`${recovery>=0?'+':''}${recovery.toFixed(1)}%`} sub="phục hồi đầu 2026" accent={recovery >= 0 ? PALETTE.good : PALETTE.bad} />
+      </div>
+
+      <div className="card p-5 mb-4">
+        <div className="micro mb-3">Diễn biến quỹ lương theo tháng (T1/2025 → T3/2026)</div>
+        <ResponsiveContainer width="100%" height={320}>
+          <ComposedChart data={monthly}>
+            <CartesianGrid strokeDasharray="3 3" stroke="#292524" />
+            <XAxis dataKey="month" stroke="#78716c" fontSize={11} />
+            <YAxis yAxisId="left" stroke="#d97706" fontSize={11} tickFormatter={v => (v/1e6).toFixed(0)+'tr'} />
+            <YAxis yAxisId="right" orientation="right" stroke="#0891b2" fontSize={11} />
+            <Tooltip content={<ChartTooltip />} />
+            <Legend wrapperStyle={{fontSize: 11}} />
+            <Area yAxisId="left" type="monotone" dataKey="tong" stroke={PALETTE.amber} fill="url(#gold-gradient)" fillOpacity={0.6} strokeWidth={2} name="Tổng quỹ (VND)" />
+            <Line yAxisId="right" type="monotone" dataKey="hc" stroke={PALETTE.info} strokeWidth={2} name="Headcount" dot={{r:3}} />
+            <defs>
+              <linearGradient id="gold-gradient" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor={PALETTE.amber} stopOpacity={0.6} />
+                <stop offset="100%" stopColor={PALETTE.amber} stopOpacity={0.05} />
+              </linearGradient>
+            </defs>
+          </ComposedChart>
+        </ResponsiveContainer>
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-4">
+        <div className="card p-5">
+          <div className="micro mb-3">Tổng quỹ lương theo phòng ban — T3/2026</div>
+          <ResponsiveContainer width="100%" height={300}>
+            <BarChart data={DATA.module3_by_dept_t3_2026.slice(0,10)} layout="vertical">
+              <XAxis type="number" stroke="#78716c" fontSize={11} tickFormatter={v => (v/1e6).toFixed(0)+'tr'} />
+              <YAxis dataKey="phong_ban" type="category" stroke="#78716c" fontSize={11} width={170} />
+              <Tooltip content={<ChartTooltip formatter={fmtVND} />} />
+              <Bar dataKey="tong" fill={PALETTE.amber} radius={[0,4,4,0]}>
+                {DATA.module3_by_dept_t3_2026.slice(0,10).map((_, i) => <Cell key={i} fill={CHART_COLORS[i % CHART_COLORS.length]} />)}
+              </Bar>
+            </BarChart>
+          </ResponsiveContainer>
+        </div>
+
+        <div className="card p-5">
+          <div className="micro mb-3">Phân bổ thu nhập T3/2026</div>
+          <ResponsiveContainer width="100%" height={300}>
+            <BarChart data={DATA.module3_salary_dist_t3_2026}>
+              <XAxis dataKey="name" stroke="#78716c" fontSize={11} />
+              <YAxis stroke="#78716c" fontSize={11} />
+              <Tooltip content={<ChartTooltip />} />
+              <Bar dataKey="count" fill={PALETTE.gold} radius={[4,4,0,0]} />
+            </BarChart>
+          </ResponsiveContainer>
+        </div>
+      </div>
+
+      <div className="card p-5 mb-4">
+        <div className="micro mb-3">Chi tiết quỹ lương theo phòng ban — T3/2026</div>
+        <div className="overflow-x-auto">
+          <table className="data-tbl">
+            <thead><tr><th>Phòng ban / BP</th><th className="text-right">Headcount</th><th className="text-right">Tổng quỹ</th><th className="text-right">TB / người</th></tr></thead>
+            <tbody>
+              {DATA.module3_by_dept_t3_2026.map((r, i) => (
+                <tr key={i}>
+                  <td className="font-medium">{r.phong_ban}</td>
+                  <td className="text-right font-mono">{r.hc}</td>
+                  <td className="text-right font-mono">{fmtVND(r.tong)}</td>
+                  <td className="text-right font-mono" style={{color: 'var(--accent-2)'}}>{fmtVND(r.avg)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <InsightCard items={insights} />
+    </div>
+  );
+};
+
+// ============= MODULE 4: CHECK-IN =============
+const Module4 = () => {
+  const ckPerson = DATA.module4_checkin_per_person;
+  const top10 = ckPerson.slice(0, 10);
+  const bottom10 = ckPerson.filter(p => p.so_ngay < 15).slice(0, 15);
+
+  const insights = [
+    {
+      tag: 'TUÂN THỦ',
+      title: `${DATA.module4_actual_checked}/${DATA.module4_expected_total} NS chính thức có check-in trong T4/2026 (${pct(DATA.module4_actual_checked/DATA.module4_expected_total*100)})`,
+      detail: `Còn ${DATA.module4_no_checkin_count} NS đang biên chế nhưng KHÔNG check-in lần nào trong tháng. Đây là số đáng lo ngại nếu check-in là bắt buộc theo quy chế. Có thể do: (1) chưa enforce, (2) NS làm offsite không có thói quen, (3) HR chưa cập nhật tình trạng (ví dụ đang nghỉ phép dài).`,
+      action: 'Yêu cầu HR rà soát cụ thể từng case 31 NS không check-in. Nhắc nhở cá nhân hoặc cập nhật trạng thái NS (nghỉ thai sản, nghỉ ốm dài, đã nghỉ việc...).',
+      color: PALETTE.bad,
+    },
+    {
+      tag: 'TÍCH CỰC',
+      title: `Top performer: ${top10[0]?.ten?.split('-')[1]?.trim() || top10[0]?.ten} với ${top10[0]?.so_ngay} ngày check-in`,
+      detail: `Trung bình mỗi NS check-in ~${(ckPerson.reduce((s,p)=>s+p.so_ngay,0)/ckPerson.length).toFixed(1)} ngày trong T4. Nếu công ty có 22 ngày làm việc, tỷ lệ trung bình là ${pct(ckPerson.reduce((s,p)=>s+p.so_ngay,0)/ckPerson.length/22*100)}.`,
+      action: 'Tuyên dương top performer trong report định kỳ. Coi check-in là thước đo culture, không chỉ kỹ luật.',
+      color: PALETTE.good,
+    },
+    {
+      tag: 'PHÒNG BAN',
+      title: `Phòng ${DATA.module4_by_dept_apr[0]?.phong_ban} có tỷ lệ check-in cao nhất`,
+      detail: `Đạt ${pct(DATA.module4_by_dept_apr[0]?.ti_le)} trên expected. Trong khi đó nhiều phòng có gap lớn — cần đối thoại với trưởng phòng để hiểu nguyên nhân.`,
+      action: 'Đặt KPI tỷ lệ check-in ≥ 80% cho mỗi trưởng phòng. Báo cáo định kỳ hàng tuần.',
+      color: PALETTE.info,
+    },
+    {
+      tag: 'NGHỈ PHÉP',
+      title: `${DATA.module4_leave_total_records} đơn nghỉ phép được duyệt, tổng ${DATA.module4_leave_total_days} ngày trong T3-T4/2026`,
+      detail: `${DATA.module4_leave_by_type.find(t=>t.name==='Nghỉ hưởng lương')?.count||0} đơn hưởng lương + ${DATA.module4_leave_by_type.find(t=>t.name==='Nghỉ không lương')?.count||0} đơn không lương. Tỷ lệ này đang ở mức bình thường. Phòng ${DATA.module4_leave_by_dept[0]?.phong_ban} dùng phép nhiều nhất (${DATA.module4_leave_by_dept[0]?.tong_ngay} ngày).`,
+      action: 'Theo dõi nếu một bộ phận dùng phép quá nhiều liên tiếp — có thể là tín hiệu của quá tải hoặc bất mãn.',
+      color: PALETTE.amber,
+    },
+  ];
+
+  return (
+    <div>
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+        <Stat label="NS có check-in T4" value={`${DATA.module4_actual_checked}/${DATA.module4_expected_total}`} sub={pct(DATA.module4_actual_checked/DATA.module4_expected_total*100) + ' đang làm việc'} accent={PALETTE.good} big />
+        <Stat label="NS không check-in" value={DATA.module4_no_checkin_count} sub="NS chính thức trong T4" accent={PALETTE.bad} />
+        <Stat label="Đơn nghỉ phép T3-T4" value={DATA.module4_leave_total_records} sub={`${DATA.module4_leave_total_days} ngày tổng`} accent={PALETTE.amber} />
+        <Stat label="TB ngày CK / người" value={(ckPerson.reduce((s,p)=>s+p.so_ngay,0)/ckPerson.length).toFixed(1)} sub="T4/2026 (22 ngày làm việc)" />
+      </div>
+
+      <div className="card p-5 mb-4">
+        <div className="micro mb-3">Số check-in theo ngày — T4/2026</div>
+        <ResponsiveContainer width="100%" height={250}>
+          <AreaChart data={DATA.module4_daily_apr}>
+            <CartesianGrid strokeDasharray="3 3" stroke="#292524" />
+            <XAxis dataKey="date" stroke="#78716c" fontSize={10} />
+            <YAxis stroke="#78716c" fontSize={11} />
+            <Tooltip content={<ChartTooltip />} />
+            <Area type="monotone" dataKey="cnt" stroke={PALETTE.amber} fill={PALETTE.amber} fillOpacity={0.3} strokeWidth={2} name="Số check-in" />
+          </AreaChart>
+        </ResponsiveContainer>
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-4">
+        <div className="card p-5">
+          <div className="micro mb-3">Tỷ lệ check-in theo phòng ban — T4/2026</div>
+          <ResponsiveContainer width="100%" height={300}>
+            <BarChart data={DATA.module4_by_dept_apr.filter(d=>d.phong_ban && d.hc>0)} layout="vertical">
+              <XAxis type="number" stroke="#78716c" fontSize={11} domain={[0,'auto']} unit="%" />
+              <YAxis dataKey="phong_ban" type="category" stroke="#78716c" fontSize={11} width={170} />
+              <Tooltip content={<ChartTooltip suffix="%" />} />
+              <Bar dataKey="ti_le" fill={PALETTE.good} radius={[0,4,4,0]}>
+                {DATA.module4_by_dept_apr.filter(d=>d.phong_ban && d.hc>0).map((d, i) => (
+                  <Cell key={i} fill={d.ti_le >= 80 ? PALETTE.good : d.ti_le >= 60 ? PALETTE.warn : PALETTE.bad} />
+                ))}
+              </Bar>
+            </BarChart>
+          </ResponsiveContainer>
+        </div>
+
+        <div className="card p-5">
+          <div className="micro mb-3">Nghỉ phép theo phòng ban (tổng ngày)</div>
+          <ResponsiveContainer width="100%" height={300}>
+            <BarChart data={DATA.module4_leave_by_dept} layout="vertical">
+              <XAxis type="number" stroke="#78716c" fontSize={11} />
+              <YAxis dataKey="phong_ban" type="category" stroke="#78716c" fontSize={11} width={170} />
+              <Tooltip content={<ChartTooltip />} />
+              <Bar dataKey="tong_ngay" fill={PALETTE.gold} radius={[0,4,4,0]} />
+            </BarChart>
+          </ResponsiveContainer>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-4">
+        <div className="card p-5">
+          <div className="micro mb-3 flex justify-between">
+            <span>Top tích cực check-in (T4/2026)</span>
+            <span style={{color: PALETTE.good}}>↑ active</span>
+          </div>
+          <table className="data-tbl">
+            <tbody>
+              {top10.map((r,i)=>(
+                <tr key={i}>
+                  <td className="w-6 font-mono text-xs" style={{color: PALETTE.muted}}>{i+1}</td>
+                  <td>{r.ten?.split('-')[1]?.trim() || r.ten}</td>
+                  <td className="text-xs" style={{color: 'var(--muted)'}}>{r.phong_ban}</td>
+                  <td className="text-right font-mono">
+                    <span className="px-2 py-0.5 rounded" style={{background: 'rgba(132,204,22,0.15)', color: PALETTE.good}}>{r.so_ngay}d</span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <div className="card p-5">
+          <div className="micro mb-3 flex justify-between">
+            <span>NS check-in ÍT trong T4/2026 (&lt; 15 ngày)</span>
+            <span style={{color: PALETTE.bad}}>⚠ cần xem xét</span>
+          </div>
+          {bottom10.length === 0 ? (
+            <div className="text-sm" style={{color: 'var(--muted)'}}>Không có NS dưới 15 ngày</div>
+          ) : (
+            <table className="data-tbl">
+              <tbody>
+                {bottom10.map((r,i)=>(
+                  <tr key={i}>
+                    <td>{r.ten?.split('-')[1]?.trim() || r.ten}</td>
+                    <td className="text-xs" style={{color: 'var(--muted)'}}>{r.phong_ban}</td>
+                    <td className="text-right font-mono">
+                      <span className="px-2 py-0.5 rounded" style={{background: 'rgba(220,38,38,0.15)', color: PALETTE.bad}}>{r.so_ngay}d</span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+        </div>
+      </div>
+
+      <div className="card p-5 mb-4">
+        <div className="micro mb-3 flex justify-between">
+          <span>NS chính thức KHÔNG check-in trong T4 ({DATA.module4_no_checkin_count} người)</span>
+          <span style={{color: PALETTE.bad}}>cần HR rà soát</span>
+        </div>
+        <div className="overflow-x-auto" style={{maxHeight: 360}}>
+          <table className="data-tbl">
+            <thead><tr><th>Họ và tên</th><th>Phòng ban</th><th>Bộ phận</th></tr></thead>
+            <tbody>
+              {DATA.module4_no_checkin.map((r,i)=>(
+                <tr key={i}>
+                  <td className="font-medium">{r['Họ và tên']}</td>
+                  <td style={{color: 'var(--ink-2)'}}>{r['Phòng ban'] || '—'}</td>
+                  <td style={{color: 'var(--muted)'}}>{r['Bộ phận'] || '—'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <InsightCard items={insights} />
+    </div>
+  );
+};
+
+// ============= MODULE 5: TÂM THẾ =============
+const Module5 = () => {
+  const total = DATA.module5_total_responses;
+  const watched = DATA.module5_video.find(v=>v.name==='Đã xem 100%')?.count || 0;
+  const notWatched = DATA.module5_video.find(v=>v.name==='Chưa xem trọn vẹn')?.count || 0;
+  const activeTotal = DATA.module1_overview.active;
+
+  const insights = [
+    {
+      tag: 'CẢNH BÁO MẪU',
+      title: `Chỉ có ${total}/${activeTotal} NS chính thức tham gia khảo sát (~${pct(total/activeTotal*100)})`,
+      detail: 'Mẫu chưa đủ lớn để rút ra kết luận đại diện cho toàn công ty. Mọi insight bên dưới chỉ phản ánh nhóm có tham gia.',
+      action: `Đẩy mạnh tỷ lệ tham gia ở các đợt khảo sát sau (mục tiêu ≥ 80%). Có thể gắn với KPI của Trưởng phòng.`,
+      color: PALETTE.bad,
+    },
+    {
+      tag: 'KỶ LUẬT',
+      title: `${pct(notWatched/total*100)} NS thừa nhận CHƯA xem trọn vẹn video bài giảng (${notWatched}/${total})`,
+      detail: 'Đây là tín hiệu trung thực và đáng quý — cho thấy NS dám nhìn nhận điểm yếu của bản thân. Tuy nhiên cần theo dõi xem nhóm này có cải thiện ở các đợt sau không.',
+      action: 'Tổ chức buổi check-in chia sẻ với các thành viên đã chia sẻ là chưa xem để hiểu rào cản (thiếu thời gian? nội dung không liên quan? thiếu môi trường tập trung?).',
+      color: PALETTE.warn,
+    },
+    {
+      tag: 'GIÁ TRỊ',
+      title: `Top từ khóa NS tự nhận đang tạo ra: "${DATA.module5_kw_giatri[0]?.kw}", "${DATA.module5_kw_giatri[1]?.kw}", "${DATA.module5_kw_giatri[2]?.kw}"`,
+      detail: 'Hầu hết các giá trị NS tự nhận xoay quanh sản phẩm cốt lõi (lớp học, học viên, content) — phù hợp với định hướng của BKE. Ít từ khóa về "cải tiến quy trình", "AI", "automation" — có thể là cơ hội bổ sung.',
+      action: 'Nâng cao nhận thức về việc tạo giá trị thông qua cải tiến quy trình & ứng dụng công nghệ, không chỉ qua sản xuất nội dung.',
+      color: PALETTE.info,
+    },
+    {
+      tag: 'CAM KẾT',
+      title: 'Các đề xuất nâng cao hiệu suất tập trung vào học hỏi & kỹ năng cá nhân',
+      detail: `Top từ khóa: "${DATA.module5_kw_nangcao[0]?.kw}", "${DATA.module5_kw_nangcao[1]?.kw}", "${DATA.module5_kw_nangcao[2]?.kw}". Cho thấy NS có ý thức tự phát triển nhưng có thể thiếu góc nhìn về cải tiến hệ thống/process.`,
+      action: 'Đầu tư vào program đào tạo nội bộ (skillshare, workshop) tương ứng với top kỹ năng NS quan tâm.',
+      color: PALETTE.teal,
+    },
+  ];
+
+  return (
+    <div>
+      <div className="card p-4 mb-4" style={{background: 'rgba(220,38,38,0.08)', borderColor: 'rgba(220,38,38,0.3)'}}>
+        <div className="flex items-start gap-3">
+          <span className="text-lg">⚠</span>
+          <div>
+            <div className="font-semibold mb-1" style={{color: PALETTE.bad}}>Cảnh báo về dữ liệu</div>
+            <div className="text-sm" style={{color: 'var(--ink-2)'}}>
+              Mẫu khảo sát chỉ có <span className="font-mono">{total}</span> phản hồi, ~<span className="font-mono">{pct(total/activeTotal*100)}</span> tổng NS đang làm việc. Mọi nhận định cần được hiểu là <strong>chỉ áp dụng cho nhóm tham gia</strong>, không phải toàn công ty.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+        <Stat label="Tổng phản hồi" value={total} sub={`/ ${activeTotal} NS chính thức`} accent={PALETTE.amber} big />
+        <Stat label="Đã xem 100%" value={watched} sub={pct(watched/total*100) + ' người tham gia'} accent={PALETTE.good} />
+        <Stat label="Chưa xem trọn vẹn" value={notWatched} sub={pct(notWatched/total*100)} accent={PALETTE.bad} />
+        <Stat label="Tỷ lệ tham gia" value={pct(total/activeTotal*100)} sub="vs tổng NS đang làm" accent={PALETTE.warn} />
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-4">
+        <div className="card p-5">
+          <div className="micro mb-3">Đã xem video bài giảng?</div>
+          <ResponsiveContainer width="100%" height={250}>
+            <PieChart>
+              <Pie data={DATA.module5_video} dataKey="count" nameKey="name" outerRadius={90} innerRadius={50} label={({percent})=>(percent*100).toFixed(0)+'%'}>
+                <Cell fill={PALETTE.good} />
+                <Cell fill={PALETTE.bad} />
+              </Pie>
+              <Tooltip content={<ChartTooltip />} />
+              <Legend wrapperStyle={{fontSize: 11, color: '#d6d3d1'}} />
+            </PieChart>
+          </ResponsiveContainer>
+        </div>
+
+        <div className="card p-5">
+          <div className="micro mb-3">Top từ khóa: "Giá trị bạn đang mang lại"</div>
+          <ResponsiveContainer width="100%" height={250}>
+            <BarChart data={DATA.module5_kw_giatri} layout="vertical">
+              <XAxis type="number" stroke="#78716c" fontSize={11} />
+              <YAxis dataKey="kw" type="category" stroke="#78716c" fontSize={11} width={100} />
+              <Tooltip content={<ChartTooltip />} />
+              <Bar dataKey="count" fill={PALETTE.amber} radius={[0,4,4,0]} />
+            </BarChart>
+          </ResponsiveContainer>
+        </div>
+      </div>
+
+      <div className="card p-5 mb-4">
+        <div className="micro mb-3">Top từ khóa: "Sẽ làm gì để nâng cao hiệu suất"</div>
+        <ResponsiveContainer width="100%" height={200}>
+          <BarChart data={DATA.module5_kw_nangcao}>
+            <XAxis dataKey="kw" stroke="#78716c" fontSize={11} angle={-30} textAnchor="end" height={60} />
+            <YAxis stroke="#78716c" fontSize={11} />
+            <Tooltip content={<ChartTooltip />} />
+            <Bar dataKey="count" fill={PALETTE.gold} radius={[4,4,0,0]} />
+          </BarChart>
+        </ResponsiveContainer>
+      </div>
+
+      <div className="card p-5 mb-4">
+        <div className="micro mb-3">Mẫu phản hồi (15 đầu tiên)</div>
+        <div className="overflow-x-auto" style={{maxHeight: 500}}>
+          <table className="data-tbl">
+            <thead>
+              <tr>
+                <th>Người</th>
+                <th>Video</th>
+                <th>Giá trị tự nhận</th>
+                <th>Cam kết nâng cao</th>
+                <th>Mục tiêu 3 tháng</th>
+              </tr>
+            </thead>
+            <tbody>
+              {DATA.module5_samples.map((r,i)=>(
+                <tr key={i}>
+                  <td className="font-medium" style={{minWidth: 120}}>{r.ten}</td>
+                  <td>
+                    <span className="px-2 py-0.5 rounded text-xs" style={{
+                      background: r.video === 'Đã xem 100%' ? 'rgba(132,204,22,0.15)' : 'rgba(220,38,38,0.15)',
+                      color: r.video === 'Đã xem 100%' ? PALETTE.good : PALETTE.bad,
+                    }}>{r.video}</span>
+                  </td>
+                  <td style={{maxWidth: 250, color: 'var(--ink-2)'}} className="text-xs">{r.gia_tri}</td>
+                  <td style={{maxWidth: 250, color: 'var(--ink-2)'}} className="text-xs">{r.nang_cao}</td>
+                  <td style={{maxWidth: 250, color: 'var(--ink-2)'}} className="text-xs">{r.muc_tieu}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <InsightCard items={insights} />
+    </div>
+  );
+};
+
+// ============= ERROR BOUNDARY =============
+class ErrorBoundary extends React.Component {
+  constructor(props) { super(props); this.state = { error: null, info: null }; }
+  componentDidCatch(error, info) { this.setState({ error, info }); console.error(error, info); }
+  static getDerivedStateFromError(error) { return { error }; }
+  render() {
+    if (this.state.error) {
+      return (
+        <div className="max-w-3xl mx-auto p-8 mt-12 card-elev" style={{borderColor: 'var(--bad)'}}>
+          <div className="micro mb-2" style={{color: 'var(--bad)'}}>RUNTIME ERROR</div>
+          <h2 className="font-display text-2xl mb-3">Có lỗi khi render dashboard</h2>
+          <pre className="font-mono text-xs p-4 rounded overflow-auto" style={{background: 'rgba(220,38,38,0.08)', color: 'var(--bad)', maxHeight: 400}}>
+            {String(this.state.error?.message || this.state.error)}
+            {this.state.info?.componentStack || ''}
+          </pre>
+          <p className="text-sm mt-4" style={{color: 'var(--muted)'}}>
+            Hãy chụp screenshot và gửi lại cho dev để fix nhanh nhất.
+          </p>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
+
+// ============= MAIN APP =============
+const App = () => {
+  const [tab, setTab] = useState(1);
+  const tabs = [
+    { id: 1, label: '01 — Cơ cấu', component: Module1 },
+    { id: 2, label: '02 — Biến động', component: Module2 },
+    { id: 3, label: '03 — Quỹ lương', component: Module3 },
+    { id: 4, label: '04 — Check-in', component: Module4 },
+    { id: 5, label: '05 — Tâm thế', component: Module5 },
+  ];
+  const Active = tabs.find(t => t.id === tab)?.component || Module1;
+
+  return (
+    <div className="relative z-10 min-h-screen">
+      {/* HEADER */}
+      <header className="border-b" style={{borderColor: 'var(--line)'}}>
+        <div className="max-w-7xl mx-auto px-6 py-8">
+          <div className="flex justify-between items-start gap-6 flex-wrap">
+            <div>
+              <div className="flex items-center gap-3 mb-3">
+                <div className="pill"><span style={{background: PALETTE.good, width:6, height:6, borderRadius:99, display:'inline-block'}}></span>Live Dashboard · Q1+T4/2026</div>
+              </div>
+              <h1 className="font-display text-5xl md:text-6xl font-semibold leading-none tracking-tight">
+                BKE — Báo cáo<br/>
+                <span style={{color: 'var(--accent)'}}>nhân sự</span>
+              </h1>
+              <p className="text-sm mt-3 max-w-xl" style={{color: 'var(--muted)'}}>
+                Tổng hợp dữ liệu nhân sự, hợp đồng, lương, check-in, tâm thế · cập nhật đến T4/2026.
+                Mỗi module bao gồm số liệu, biểu đồ và <span style={{color: 'var(--accent-2)'}}>insight + recommendation</span> tự động.
+              </p>
+            </div>
+            <div className="text-right">
+              <div className="micro mb-1">Tổng đang làm việc</div>
+              <div className="num text-6xl" style={{color: 'var(--accent)'}}>{DATA.module1_overview.active}</div>
+              <div className="text-xs" style={{color: 'var(--muted)'}}>{DATA.module1_overview.official} chính thức · {DATA.module1_overview.probation} TV/CTV</div>
+            </div>
+          </div>
+        </div>
+
+        {/* TABS */}
+        <div className="border-t" style={{borderColor: 'var(--line)'}}>
+          <div className="max-w-7xl mx-auto px-6 overflow-x-auto whitespace-nowrap">
+            {tabs.map(t => (
+              <button key={t.id} className={`tab-btn ${tab === t.id ? 'active' : ''}`} onClick={() => setTab(t.id)}>
+                {t.label}
+              </button>
+            ))}
+          </div>
+        </div>
+      </header>
+
+      {/* CONTENT */}
+      <main className="max-w-7xl mx-auto px-6 py-8 fade-up" key={tab}>
+        <Active />
+      </main>
+
+      {/* FOOTER */}
+      <footer className="border-t mt-16" style={{borderColor: 'var(--line)'}}>
+        <div className="max-w-7xl mx-auto px-6 py-8 flex justify-between items-center text-xs flex-wrap gap-4" style={{color: 'var(--muted)'}}>
+          <div>
+            BKE HR Dashboard · Generated {new Date(DATA._meta.generated_at).toLocaleString('vi-VN')} · Data through T4/2026
+          </div>
+          <div className="font-mono">v1.0 · static · netlify-ready</div>
+        </div>
+      </footer>
+    </div>
+  );
+};
+
+ReactDOM.createRoot(document.getElementById('root')).render(
+  <ErrorBoundary><App /></ErrorBoundary>
+);
+</script>
+</body>
+</html>
